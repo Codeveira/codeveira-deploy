@@ -28,7 +28,7 @@
 # host): uncomment the `deploy.resources.reservations.devices` block below.
 services:
   ollama:
-    image: ollama/ollama:0.40.18
+    image: ollama/ollama:0.40.21
     volumes:
       - ollama_data:/root/.ollama
     restart: unless-stopped
