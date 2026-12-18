@@ -6,8 +6,8 @@ All notable changes to Codeveira are documented here.
 
 ### Changed
 
-- **Monitoring stack: Grafana Alloy replaces Promtail**, which has had no security fixes since 2026-03-02. If you run `docker-compose.monitoring.yml`, run `docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --remove-orphans` once to drop the old `promtail` container. Also Prometheus 3.16.0, Grafana 13.2.8, Alloy 1.22.1, Loki 3.7.11 and, in `docker-compose.local-model.yml`, Ollama 0.40.21.
-- **Security updates**: websocket-driver 0.9.2 (live updates could be crashed or made to use too much memory by a crafted WebSocket message), oauth2 2.1.0 (GitLab sign-in could leak credentials on a cross-origin redirect), addressable 2.10.0, Puma 8.1.4 and Sidekiq 8.1.8.
+- **Monitoring stack: Grafana Alloy replaces Promtail**, which has had no security fixes since 2026-03-02. If you run `docker-compose.monitoring.yml`, run `docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --remove-orphans` once to drop the old `promtail` container. Also Prometheus 3.17.0, Grafana 13.2.8, Alloy 1.23.0, Loki 3.7.11 and, in `docker-compose.local-model.yml`, Ollama 0.40.24.
+- **Security updates**: websocket-driver 0.9.2 (live updates could be crashed or made to use too much memory by a crafted WebSocket message), oauth2 2.1.0 (GitLab sign-in could leak credentials on a cross-origin redirect), addressable 2.10.0, crass 1.0.10 (two ways past the CSS filtering of the HTML sanitizer), Puma 8.2.0, Sidekiq 8.1.8 and OmniAuth 2.4.3.
 - **SMTP options for company mail servers**: `SMTP_TLS`, `SMTP_AUTHENTICATION`, `SMTP_VERIFY_TLS` and `SMTP_DOMAIN` in `.env`.
 
 ### Added
