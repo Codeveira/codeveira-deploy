@@ -12,6 +12,8 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- **Approve several reviews at once**: tick reviews in a repository's review list and click **Approve Selected**. Each one goes through the same checks as the Approve button; the ones that can't be approved are listed with the reason.
+- **Back to the review list**: every review page has a link back to its repository's reviews.
 - **VS Code extension 1.1.0 in `ide-plugins/`**: reviews in the sidebar expand to each reviewer's verdict and the review's comments; add general comments and resolve or reopen comments from VS Code.
 - **JetBrains plugin 1.1.0 in `ide-plugins/`**: the Code Reviews panel shows each reviewer's verdict and the review's comments, and you can add, resolve and reopen comments from the IDE. Add Codeveira Comment lets you pick the review from a list or enter its CR ID.
 - **JetBrains plugin 1.0.2 in `ide-plugins/`**: a copy of the plugin download, for networks that block codeveira.com. In 1.0.2 the Repository ID is saved per project, and the Code Reviews panel shows the correct comment count.
