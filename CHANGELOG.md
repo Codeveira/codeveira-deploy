@@ -13,6 +13,7 @@ All notable changes to Codeveira are documented here.
 ### Added
 
 - **Dependency vulnerability scanning** (Standard+, off by default): lockfile changes are checked against a local copy of the OSV database. Fill it offline with `docker compose cp all.zip app:/tmp/all.zip && docker compose exec app bin/rails "vulnerabilities:import[/tmp/all.zip]"`, or from Settings → Dependency Scanning, which downloads the public dumps only when you click.
+- **Block on vulnerable dependencies**: a repository setting that holds approval while a Dependency Bot comment is unresolved.
 - **SBOM export (CycloneDX)** on the repository page (Enterprise), with known vulnerabilities when the OSV database is filled.
 - **Breaking-change detection for GraphQL schemas**, next to OpenAPI.
 - **Encryption keys as Docker secrets**: `docker-compose.secrets.yml` keeps `SECRET_KEY_BASE` and the three `ACTIVE_RECORD_ENCRYPTION_*` keys in files under `./secrets/` instead of `.env`. The app reads `NAME_FILE` for any secret-looking setting at boot (`SMTP_PASSWORD_FILE`, `LDAP_PASSWORD_FILE`, …), which also works with Kubernetes Secrets mounted as files.
