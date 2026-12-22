@@ -1,0 +1,28 @@
+# Alert rules for Prometheus (loaded through rule_files in prometheus.yml).
+# They show under Alerts in Prometheus (:9090) and in Grafana; add an
+# Alertmanager to have them sent anywhere.
+groups:
+  - name: codeveira
+    rules:
+      - alert: CodeveiraDown
+        expr: up{job="codeveira"} == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: Prometheus can't scrape Codeveira
+          description: The app hasn't answered /metrics for 5 minutes, or rejects the token in monitoring/prometheus_token.
+
+      - alert: CodeveiraWebhookFailures
+        expr: codeveira_webhook_failures_24h > 10
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: Many failed webhook deliveries in the last 24 hours
+          description: "{{ $value }} deliveries failed. Check Settings → Webhooks for the failing endpoint."
+
+      - alert: CodeveiraLicenseExpiresSoon
+        expr: codeveira_license_expiry_seconds < 30 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: The Codeveira licence expires within 30 days
+          description: Renew it before it runs out; an expired licence drops the instance to the free tier.

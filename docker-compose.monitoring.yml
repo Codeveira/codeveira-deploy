@@ -31,6 +31,7 @@ services:
     image: prom/prometheus:v3.17.0
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
       - ./monitoring/prometheus_token:/etc/prometheus/token:ro
       - prometheus_data:/prometheus
     ports:
