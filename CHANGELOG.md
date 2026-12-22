@@ -15,7 +15,7 @@ All notable changes to Codeveira are documented here.
 - **Dependency vulnerability scanning** (Standard+, off by default): lockfile changes are checked against a local copy of the OSV database. Fill it offline with `docker compose cp all.zip app:/tmp/all.zip && docker compose exec app bin/rails "vulnerabilities:import[/tmp/all.zip]"`, or from Settings → Dependency Scanning, which downloads the public dumps only when you click.
 - **Block on vulnerable dependencies**: a repository setting that holds approval while a Dependency Bot comment is unresolved.
 - **Merge queue** (Enterprise): "Merge when ready" merges approved pull requests one at a time, each brought up to date with its target branch and re-checked by CI first.
-- **SBOM export (CycloneDX)** on the repository page (Enterprise), with known vulnerabilities when the OSV database is filled.
+- **SBOM export (CycloneDX)** on the repository page (Enterprise), from lockfiles at the root and up to two directories down (monorepos), with known vulnerabilities when the OSV database is filled.
 - **Breaking-change detection for GraphQL schemas**, next to OpenAPI.
 - **CI status description**: `POST /webhooks/ci` takes an optional `description` (e.g. "2 of 140 tests failed, 81.2% coverage"), shown under the pipeline on the review. VeiraForge v0.149.0+ sends it.
 - **REST API**: `GET /api/v1/repositories/:id/merge_queue` lists the merge queue; review details include `ci_statuses` (with their description) and `ai_summary`.
