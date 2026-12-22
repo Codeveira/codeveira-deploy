@@ -21,6 +21,7 @@ All notable changes to Codeveira are documented here.
 - **REST API**: `GET /api/v1/repositories/:id/merge_queue` lists the merge queue; review details include `ci_statuses` (with their description) and `ai_summary`.
 - **Linked issues from GitHub, GitLab, Gitea, Forgejo and Azure Boards** on the review page (Standard+): `#12` in the title or `fixes #12` in a commit message (`AB#12` on Azure DevOps) shows that issue or work item, with no task tracker needed.
 - **Merge queue notifications**: whoever queued a review hears when it merges, not only when it fails.
+- **Merge queue on Gitea and Forgejo** brings each pull request up to date with its target branch before merging, as on GitHub and GitLab.
 - **AI summary reads the commit messages** as well as the title and diff, so its "Why" can use the author's own explanation.
 - **CI badge in review lists** (the repository's reviews, its overview page and the dashboard's assigned reviews): CI ✓ / CI … / CI ✗ for each review's latest commit. Filterable by CI result; also `ci` in `GET /api/v1/repositories/:id/reviews` and the MCP `list_reviews` tool, and in the daily digest's "Waiting on you" list.
 - **Encryption keys as Docker secrets**: `docker-compose.secrets.yml` keeps `SECRET_KEY_BASE` and the three `ACTIVE_RECORD_ENCRYPTION_*` keys in files under `./secrets/` instead of `.env`. The app reads `NAME_FILE` for any secret-looking setting at boot (`SMTP_PASSWORD_FILE`, `LDAP_PASSWORD_FILE`, …), which also works with Kubernetes Secrets mounted as files.
