@@ -19,6 +19,8 @@ All notable changes to Codeveira are documented here.
 - **Breaking-change detection for GraphQL schemas**, next to OpenAPI.
 - **CI status description**: `POST /webhooks/ci` takes an optional `description` (e.g. "2 of 140 tests failed, 81.2% coverage"), shown under the pipeline on the review. VeiraForge v0.149.0+ sends it.
 - **REST API**: `GET /api/v1/repositories/:id/merge_queue` lists the merge queue; review details include `ci_statuses` (with their description) and `ai_summary`.
+- **Linked issues from GitHub, GitLab, Gitea and Forgejo** on the review page (Standard+): `#12` in the title or `fixes #12` in a commit message shows that issue, with no task tracker needed.
+- **Merge queue notifications**: whoever queued a review hears when it merges, not only when it fails.
 - **Encryption keys as Docker secrets**: `docker-compose.secrets.yml` keeps `SECRET_KEY_BASE` and the three `ACTIVE_RECORD_ENCRYPTION_*` keys in files under `./secrets/` instead of `.env`. The app reads `NAME_FILE` for any secret-looking setting at boot (`SMTP_PASSWORD_FILE`, `LDAP_PASSWORD_FILE`, …), which also works with Kubernetes Secrets mounted as files.
 - **OpenAPI breaking-change detection** (Standard+, next to Migration Safety, off by default): a commit that changes an OpenAPI or Swagger spec gets one comment listing what breaks existing clients.
 - **Review triage**: hide nits and suggestions or show only errors and warnings on the review page; My Assigned Reviews puts the reviews waiting only on you first, and the optional morning digest lists them; linked tickets' title, status and description beside the diff (Standard+); more approvals for large changes or sensitive paths (per repository); an AI summary of a change on request.
