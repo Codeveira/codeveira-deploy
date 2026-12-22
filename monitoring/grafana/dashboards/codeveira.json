@@ -50,12 +50,24 @@
       "id": 4,
       "type": "stat",
       "title": "Scrape Duration",
-      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "gridPos": { "h": 4, "w": 3, "x": 18, "y": 0 },
       "datasource": { "type": "prometheus", "uid": "codeveira-prometheus" },
       "targets": [
         { "expr": "codeveira_scrape_duration_seconds", "refId": "A", "instant": true }
       ],
       "fieldConfig": { "defaults": { "unit": "s", "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 1 }, { "color": "red", "value": 5 }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "graphMode": "none", "textMode": "auto" }
+    },
+    {
+      "id": 73,
+      "type": "stat",
+      "title": "Licence Expires In",
+      "gridPos": { "h": 4, "w": 3, "x": 21, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "codeveira-prometheus" },
+      "targets": [
+        { "expr": "codeveira_license_expiry_seconds", "refId": "A", "instant": true }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s", "noValue": "never", "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 0 }, { "color": "green", "value": 2592000 }] } }, "overrides": [] },
       "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "graphMode": "none", "textMode": "auto" }
     },
 
