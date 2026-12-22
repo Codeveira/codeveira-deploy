@@ -19,7 +19,7 @@ All notable changes to Codeveira are documented here.
 - **Breaking-change detection for GraphQL schemas**, next to OpenAPI.
 - **CI status description**: `POST /webhooks/ci` takes an optional `description` (e.g. "2 of 140 tests failed, 81.2% coverage"), shown under the pipeline on the review. VeiraForge v0.149.0+ sends it.
 - **REST API**: `GET /api/v1/repositories/:id/merge_queue` lists the merge queue; review details include `ci_statuses` (with their description) and `ai_summary`.
-- **Linked issues from GitHub, GitLab, Gitea and Forgejo** on the review page (Standard+): `#12` in the title or `fixes #12` in a commit message shows that issue, with no task tracker needed.
+- **Linked issues from GitHub, GitLab, Gitea, Forgejo and Azure Boards** on the review page (Standard+): `#12` in the title or `fixes #12` in a commit message (`AB#12` on Azure DevOps) shows that issue or work item, with no task tracker needed.
 - **Merge queue notifications**: whoever queued a review hears when it merges, not only when it fails.
 - **AI summary reads the commit messages** as well as the title and diff, so its "Why" can use the author's own explanation.
 - **CI badge in review lists** (the repository's reviews, its overview page and the dashboard's assigned reviews): CI ✓ / CI … / CI ✗ for each review's latest commit. Filterable by CI result; also `ci` in `GET /api/v1/repositories/:id/reviews` and the MCP `list_reviews` tool, and in the daily digest's "Waiting on you" list.
