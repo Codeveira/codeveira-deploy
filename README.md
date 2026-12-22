@@ -41,6 +41,10 @@ docker compose exec app rails db:create db:migrate db:seed
 Default admin credentials are set via `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`.  
 **Change them before going to production.**
 
+### Keeping the encryption keys out of `.env` (optional)
+
+`SECRET_KEY_BASE` and the three `ACTIVE_RECORD_ENCRYPTION_*` keys can live in files instead, mounted as Docker secrets, so they aren't visible in `docker inspect` or to child processes: put one value per file in `./secrets/`, merge `docker-compose.secrets.yml` (`docker compose -f docker-compose.yml -f docker-compose.secrets.yml up -d`) and remove the four lines from `.env`. The app reads `NAME_FILE` for any secret-looking `NAME` at boot, so `SMTP_PASSWORD_FILE`, `LDAP_PASSWORD_FILE` and the like work too (the same convention works in Kubernetes with a mounted Secret). See the comments at the top of the overlay.
+
 ## Updating
 
 ```bash

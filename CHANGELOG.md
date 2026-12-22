@@ -12,6 +12,9 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- **Encryption keys as Docker secrets**: `docker-compose.secrets.yml` keeps `SECRET_KEY_BASE` and the three `ACTIVE_RECORD_ENCRYPTION_*` keys in files under `./secrets/` instead of `.env`. The app reads `NAME_FILE` for any secret-looking setting at boot (`SMTP_PASSWORD_FILE`, `LDAP_PASSWORD_FILE`, …), which also works with Kubernetes Secrets mounted as files.
+- **OpenAPI breaking-change detection** (Standard+, next to Migration Safety, off by default): a commit that changes an OpenAPI or Swagger spec gets one comment listing what breaks existing clients.
+- **Review triage**: hide nits and suggestions or show only errors and warnings on the review page; My Assigned Reviews puts the reviews waiting only on you first, and the optional morning digest lists them; linked tickets' title, status and description beside the diff (Standard+); more approvals for large changes or sensitive paths (per repository); an AI summary of a change on request.
 - **Approve several reviews at once**: tick reviews in a repository's review list and click **Approve Selected**. Each one goes through the same checks as the Approve button; the ones that can't be approved are listed with the reason.
 - **Back to the review list**: every review page has a link back to its repository's reviews.
 - **VS Code extension 1.1.0 in `ide-plugins/`**: reviews in the sidebar expand to each reviewer's verdict and the review's comments; add general comments and resolve or reopen comments from VS Code.
