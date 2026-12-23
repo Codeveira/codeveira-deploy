@@ -22,6 +22,8 @@ All notable changes to Codeveira are documented here.
 
 ### Changed
 
+- IDE language server: vscode-languageserver 11 (pairs with the VS Code extension's vscode-languageclient 12); bootsnap 1.27.1.
+
 - Webhooks show how their last delivery went (when, and the receiver's answer or why it couldn't be reached) and have a **Test** button that sends a `test` event right away: repository webhooks, global webhooks (Settings → Webhooks) and the global notification webhook (Settings → Notifications → Webhook). Tests are audited (`webhook.tested`, `settings.notifications_test_webhook`).
 
 - VS Code extension: without `codeveira.lspHost` it no longer shows "Codeveira LSP failed to start" at every start; "Refresh Diagnostics" explains what to set instead of failing with "command not found".
