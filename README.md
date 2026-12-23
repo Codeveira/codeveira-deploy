@@ -142,6 +142,8 @@ To purchase a license: **hello@codeveira.com**
 
 2FA is available on **Standard and higher** tiers. Admins can enforce it globally from **Settings → Users** — users without 2FA configured will be prompted to set it up after login and cannot bypass it. Users can also enable 2FA voluntarily from their **Profile** page.
 
+If the only administrator is locked out (a forgotten password with no email set up for "Forgot your password?", or a lost phone), `make reset-access EMAIL=admin@example.com` asks for a new password, sets it, unlocks the account and signs it out everywhere; add `RESET_2FA=1` to turn off its two-factor authentication too. It runs in the app container, so only whoever runs the server can do it, and it's in the audit log.
+
 ## Repository Browser
 
 A **unified navigation tab bar** sits at the top of every repository sub-page — README, Browse, Branches, Analytics, Members, Metrics, Edit, and All Reviews. The repository name in the header is a clickable link back to the repository home page. The active section is underlined in blue. Jump between sections with one click.

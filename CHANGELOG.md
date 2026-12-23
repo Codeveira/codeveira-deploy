@@ -10,6 +10,8 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- **A way back in for a locked-out administrator**: `make reset-access EMAIL=admin@example.com` (or `bin/rails codeveira:reset_access` in the app container) sets a new password, unlocks the account and signs it out everywhere; add `RESET_2FA=1` for a lost phone. Before, an only admin with no email for "Forgot your password?" had no way back. It's recorded in the audit log as `user.access_reset_from_console`.
+
 - **Your own password can only be changed on your profile, which asks for the current one**: the user edit page used to accept a new password for your own account without it, so a signed-in session was enough to take the account over. An administrator setting someone else's password is now recorded in the audit log and emailed to that person.
 
 - **Turning off two-factor authentication now takes a code from the authenticator app**: before, a signed-in session was enough, so whoever had one could remove the second factor. Wrong codes there, and a wrong current password when changing the password, now count toward the account lockout, and a locked account is refused.

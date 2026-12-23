@@ -1,6 +1,7 @@
+SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-.PHONY: help update rollout backup upgrade ps logs
+.PHONY: reset-access help update rollout backup upgrade ps logs
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /|/' | column -t -s '|'
@@ -18,6 +19,10 @@ backup: ## Snapshot Postgres (pg_dump) + Redis (BGSAVE+tar) into ./backup
 
 upgrade: ## backup.sh, then zero-downtime app/sidekiq update + recreate everything else
 	./upgrade.sh
+
+reset-access: ## Locked-out admin (forgot password, lost phone): make reset-access EMAIL=admin@example.com [RESET_2FA=1]
+	@test -n "$(EMAIL)" || { echo "usage: make reset-access EMAIL=admin@example.com [RESET_2FA=1]"; exit 2; }
+	@read -s -p "New password: " pw; echo; printf '%s\n' "$$pw" | docker compose exec -T -e EMAIL="$(EMAIL)" -e RESET_2FA="$(RESET_2FA)" app rails codeveira:reset_access
 
 ps: ## Show container status
 	docker compose ps
