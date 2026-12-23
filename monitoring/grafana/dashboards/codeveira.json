@@ -196,7 +196,8 @@
       "gridPos": { "h": 6, "w": 6, "x": 12, "y": 36 },
       "datasource": { "type": "prometheus", "uid": "codeveira-prometheus" },
       "targets": [
-        { "expr": "codeveira_users_total", "refId": "A", "legendFormat": "{{type}}", "instant": true }
+        { "expr": "codeveira_users_total", "refId": "A", "legendFormat": "{{type}}", "instant": true },
+        { "expr": "codeveira_users_without_otp", "refId": "B", "legendFormat": "no authenticator app", "instant": true }
       ],
       "options": { "legend": { "displayMode": "table", "placement": "right", "values": ["value"] }, "pieType": "donut" }
     },
