@@ -11,7 +11,7 @@ All notable changes to Codeveira are documented here.
 ### Security
 
 - API tokens keep the address they were last used from (REST API and MCP). Settings → API tokens and Edit User show it under "last used", so after a leak you can see whether a token was used from somewhere it shouldn't have been. New column `api_tokens.last_used_ip`.
-- A sign-in from a browser the account hasn't been used from before (password, GitLab, GitHub or VeiraHub) emails its owner with the address and browser. Not for the first browser on record, so nobody gets one just because of the upgrade. Browsers are remembered by a hash of an encrypted cookie, up to 50 per account (new table `known_devices`). VeiraHub sign-ins now also show in Recent Security Activity.
+- A sign-in from a browser the account hasn't been used from before (password, GitLab, GitHub or VeiraHub) emails its owner with the address and browser. Not for the first browser on record, so nobody gets one just because of the upgrade. Browsers are remembered by a hash of an encrypted cookie, up to 50 per account (new table `known_devices`). VeiraHub sign-ins now also show in Recent Security Activity, and so does a sign-in from a new browser (audit action `user.new_browser`).
 - Profile → Sessions lists the browsers you've signed in from (browser and system, address, last sign-in), marks this one, and lets you **Forget** the others; the next sign-in from a forgotten browser emails you again.
 
 - Profile → **Recent Security Activity**: everyone sees the last 90 days of sign-ins to their account (failed ones too), and changes to its two-factor login, password, sessions, security keys and API tokens, with the IP address and the admin's name when an admin made the change.
