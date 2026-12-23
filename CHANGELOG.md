@@ -4,6 +4,10 @@ All notable changes to Codeveira are documented here.
 
 ## [Unreleased]
 
+### IDE plugins 1.2.0
+
+- **VS Code extension 1.2.0 and JetBrains plugin 1.2.0 in `ide-plugins/`**: Check Connection (the URL, API token and repository ID: whose token it is, whether it's read-only, the repository it reaches) and **Replace token** when the token expires within a week; VS Code also gets the command *Codeveira: Replace API Token*. They need this release of the server (`GET /api/v1/me`, `POST /api/v1/me/token/rotate`).
+
 ### Security
 
 - A sign-in from a browser the account hasn't been used from before (password, GitLab, GitHub or VeiraHub) emails its owner with the address and browser. Not for the first browser on record, so nobody gets one just because of the upgrade. Browsers are remembered by a hash of an encrypted cookie, up to 50 per account (new table `known_devices`). VeiraHub sign-ins now also show in Recent Security Activity.
@@ -19,7 +23,7 @@ All notable changes to Codeveira are documented here.
 
 - Security emails: people are emailed when their password is changed, two-factor authentication is turned off, or an API token is added to their account (also when an admin adds it), with the time and browser, so a change made with someone else's session doesn't go unnoticed.
 
-- VS Code extension dependencies: vscode-languageclient 12 and semver 7.8.6, clearing three moderate npm advisories (minimatch, semver ReDoS). Ships with the next IDE plugin release.
+- VS Code extension dependencies: vscode-languageclient 12 and semver 7.8.6, clearing three moderate npm advisories (minimatch, semver ReDoS). In IDE plugins 1.2.0.
 
 - Sign-ins are now in the audit log: `user.login` (password, LDAP, GitHub, GitLab), `user.login_failed` (with the email typed, never the password) and `user.2fa_failed`. Before, only VeiraHub sign-ins were recorded. New Prometheus metric `codeveira_logins_24h{result="ok|failed"}`.
 
@@ -29,7 +33,7 @@ All notable changes to Codeveira are documented here.
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
 
-- IDE plugins: when Check Connection finds the REST API token expires within a week, it offers **Replace token**. That makes a new token of the same scope through `POST /api/v1/me/token/rotate` and saves it in place of the old one: VS Code in the settings where it was set, JetBrains in the IDE password safe. VS Code also has the command **Codeveira: Replace API Token**. Ships with the next IDE plugin release.
+- IDE plugins: when Check Connection finds the REST API token expires within a week, it offers **Replace token**. That makes a new token of the same scope through `POST /api/v1/me/token/rotate` and saves it in place of the old one: VS Code in the settings where it was set, JetBrains in the IDE password safe. VS Code also has the command **Codeveira: Replace API Token**. In IDE plugins 1.2.0.
 
 - IDE language server: vscode-languageserver 11 (pairs with the VS Code extension's vscode-languageclient 12); bootsnap 1.27.1.
 
