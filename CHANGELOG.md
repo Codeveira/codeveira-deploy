@@ -6,6 +6,8 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- Profile → **Recent Security Activity**: everyone sees the last 90 days of sign-ins to their account (failed ones too), and changes to its two-factor login, password, sessions, security keys and API tokens, with the IP address and the admin's name when an admin made the change.
+
 - REST API tokens can be replaced without a gap: "Replace" next to a token (Users → Edit), or `POST /api/v1/me/token/rotate` from whatever uses it, makes a token of the same name, scope, repository and lifetime. The old one keeps working for 24 hours (`grace_hours`, `0` to stop it now) and gets no expiry reminder. Audited as `api_token.rotated`, and the owner is emailed.
 
 - Security keys and passkeys (WebAuthn) as a second factor: register a YubiKey or a passkey under Profile → Security Keys & Passkeys, next to or instead of the authenticator app, and use it on the two-factor page. Wrong attempts count toward the same lockout. Adding or removing a key is audited, and removal is emailed. When 2FA is required, a key alone meets the requirement, and the last factor can't be removed. An admin's "Reset 2FA" also removes the person's keys. Keys belong to the address in `APP_HOST` (or `WEBAUTHN_ORIGIN`); changing it means registering them again.
