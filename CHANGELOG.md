@@ -54,6 +54,9 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- **Gerrit reviews now include files in directories.** Gerrit only takes a file's path with its slashes escaped (`lib%2Fa.rb`); Codeveira sent `lib/a.rb`, got 404 and left every such file out of the review's diff, and couldn't open them in the repository browser either. Checked against Gerrit 3.11.
+- **Gerrit's default branch** is read from the project (`master` by Gerrit's own default) instead of assumed to be `main`, which sent blame and file history to a branch that usually didn't exist.
+- **Gitea and Forgejo blame no longer names the wrong author.** With no blame API there, every line was given the file's latest commit; lines now show without attribution, as on the other platforms without one.
 - **Gerrit repositories: the file browser and the commit picker work.** Both asked Gerrit for endpoints its REST API doesn't have (a branch's file list and log) and came back empty; they now read from gitiles, the browser plugin bundled with Gerrit, and the whole file list (used by search) takes one request. The branch list no longer shows `refs/meta/config`. Checked against Gerrit 3.11.
 - **Gerrit's default branch** is now the one Gerrit names as the project's HEAD. Before, any branch with "main" or "master" in its name ("maintenance", "mainline") could be marked as the default in the branch list.
 - A password sign-in to an account with two-factor authentication wasn't recorded in the audit log (`user.login`), because the code page came up before the sign-in finished. It is now, and the new-browser email works for those accounts too, saying the second factor is still needed.
@@ -80,6 +83,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- **Blame and file history for Gerrit**, per line and per commit, from the gitiles plugin bundled with Gerrit.
 - API token expiry reminder: people are emailed once, a week before one of their REST API tokens expires, so a CI job using it doesn't start failing with 401 unannounced (daily at 08:30; a service account's tokens remind the admins; none for AI bots).
 - JetBrains plugin: **Check Codeveira Connection** (editor right-click → Codeveira) checks the URL, API token and repository ID, like the VS Code command; both warn when the token expires within a week.
 - REST API: `GET /api/v1/users` (admin token, not limited to one repository) lists accounts with 2FA and last sign-in, for audit scripts.
