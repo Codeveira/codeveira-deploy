@@ -20,6 +20,13 @@ groups:
           summary: Many failed webhook deliveries in the last 24 hours
           description: "{{ $value }} deliveries failed. Check Settings → Webhooks for the failing endpoint."
 
+      - alert: CodeveiraGlobalWebhookFailing
+        expr: codeveira_global_webhook_ok == 0
+        labels: {severity: warning}
+        annotations:
+          summary: Codeveira's global webhook didn't take the latest event
+          description: With security notices ticked, someone may not have heard of a password change or a new API token. See Settings → Notifications → Webhook for the receiver's answer.
+
       - alert: CodeveiraLicenseExpiresSoon
         expr: codeveira_license_expiry_seconds < 30 * 86400
         labels: {severity: warning}

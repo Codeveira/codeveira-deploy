@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- Metric `codeveira_global_webhook_ok` (1/0, the latest global webhook delivery, security notices included) and the alert `CodeveiraGlobalWebhookFailing` in `monitoring/alerts.yml`.
 - A password longer than 72 bytes is refused with a clear message. bcrypt reads only the first 72 bytes, so the rest of such a password was silently ignored.
 - **Security notices can go to the global webhook too**: tick *Security notices* under Settings → Notifications → Webhook, and every account security email (a password changed, two-factor authentication turned off, a new API token, a sign-in from a new browser) is also sent as an `account.security` event, signed like the review events. They go out even without a mail server.
 
