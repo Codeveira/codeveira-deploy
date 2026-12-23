@@ -6,6 +6,8 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- Security emails: people are emailed when their password is changed or an API token is added to their account (also when an admin adds it), with the time and browser, so a change made with someone else's session doesn't go unnoticed.
+
 - VS Code extension dependencies: vscode-languageclient 12 and semver 7.8.6, clearing three moderate npm advisories (minimatch, semver ReDoS). Ships with the next IDE plugin release.
 
 - Sign-ins are now in the audit log: `user.login` (password, LDAP, GitHub, GitLab), `user.login_failed` (with the email typed, never the password) and `user.2fa_failed`. Before, only VeiraHub sign-ins were recorded. New Prometheus metric `codeveira_logins_24h{result="ok|failed"}`.
