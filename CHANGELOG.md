@@ -10,6 +10,8 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- **Saving a repository's settings no longer erases its access token**: the token field is never filled in, and an empty one used to overwrite the saved token. Empty now keeps it, for the same server and platform only: changing the GitLab URL or source (or a task tracker's address) needs the token entered again, so a repository admin can't send a saved token to another server.
+
 - **The web container checks the encryption keys before starting**: when `ACTIVE_RECORD_ENCRYPTION_*` in `.env` aren't the keys the stored data was written with (a restore onto a fresh `.env`, a regenerated key), it stops with a message naming the value it couldn't read, instead of starting and failing later on logins, repository tokens and settings. A restore from Settings → Backup & Restore of a backup made with other keys says so when it finishes.
 
 - API tokens keep the address they were last used from (REST API and MCP). Settings → API tokens and Edit User show it under "last used", so after a leak you can see whether a token was used from somewhere it shouldn't have been. New column `api_tokens.last_used_ip`.
