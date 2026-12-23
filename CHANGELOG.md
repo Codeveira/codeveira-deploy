@@ -6,6 +6,8 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- A sign-in from a browser the account hasn't been used from before (password, GitLab, GitHub or VeiraHub) emails its owner with the address and browser. Not for the first browser on record, so nobody gets one just because of the upgrade. Browsers are remembered by a hash of an encrypted cookie, up to 50 per account (new table `known_devices`). VeiraHub sign-ins now also show in Recent Security Activity.
+
 - Profile → **Recent Security Activity**: everyone sees the last 90 days of sign-ins to their account (failed ones too), and changes to its two-factor login, password, sessions, security keys and API tokens, with the IP address and the admin's name when an admin made the change.
 
 - REST API tokens can be replaced without a gap: "Replace" next to a token (Users → Edit), or `POST /api/v1/me/token/rotate` from whatever uses it, makes a token of the same name, scope, repository and lifetime. The old one keeps working for 24 hours (`grace_hours`, `0` to stop it now) and gets no expiry reminder. Audited as `api_token.rotated`, and the owner is emailed.
