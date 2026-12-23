@@ -10,6 +10,8 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- **Security notices can go to the global webhook too**: tick *Security notices* under Settings → Notifications → Webhook, and every account security email (a password changed, two-factor authentication turned off, a new API token, a sign-in from a new browser) is also sent as an `account.security` event, signed like the review events. They go out even without a mail server.
+
 - **Outgoing webhook secrets are no longer shown when editing a webhook** (Settings → Webhooks and a repository's Webhooks tab), with the same rule: blank keeps the secret for the same URL, a new URL needs it entered again.
 
 - **The global webhook secret and the SMS API token are no longer shown on Settings → Notifications**: both were in the page in plain text. Leaving the field blank keeps the saved value, but only for the same URL; pointing the webhook or SMS API at another address needs it entered again, so it's never sent to a server it wasn't meant for.
