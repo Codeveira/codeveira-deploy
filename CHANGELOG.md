@@ -54,6 +54,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- **The instance can't be left without an admin.** Removing the only admin who can sign in, or taking their admin rights away, is refused (bots, service accounts and disabled accounts don't count), and an admin can no longer remove their own account from the user's page by mistake.
 - **A Slack, Teams or SMS notification that doesn't go through is now logged.** A revoked or mistyped webhook (answering 404 or 410) or an SMS gateway refusing a number used to drop the message without a trace. And one refused SMS number no longer stops the texts to the numbers after it.
 - **Azure DevOps diffs no longer list folders as files.** Azure's list of a commit's changes includes the folders a change touches (a new file in a new folder lists the folder as added), and each showed up in the review as an empty file.
 - **A push whose commits can't be read no longer opens an empty review.** From Gitea, Forgejo, Bitbucket Cloud and Azure DevOps, when no pushed commit's diff could be fetched (the platform down, a token without read access), Codeveira opened a review with no commits and marked the push as processed, so a redelivery couldn't fix it. The delivery is now marked failed with the reason, and redelivering it opens the review once the platform answers.
