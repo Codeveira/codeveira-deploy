@@ -6,6 +6,10 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- Security keys and passkeys (WebAuthn) as a second factor: register a YubiKey or a passkey under Profile → Security Keys & Passkeys, next to or instead of the authenticator app, and use it on the two-factor page. Wrong attempts count toward the same lockout. Adding or removing a key is audited, and removal is emailed. When 2FA is required, a key alone meets the requirement, and the last factor can't be removed. An admin's "Reset 2FA" also removes the person's keys. Keys belong to the address in `APP_HOST` (or `WEBAUTHN_ORIGIN`); changing it means registering them again.
+
+- Links in security emails were broken (`https://https://...`) when `APP_HOST` is a full URL, which is how the example `.env` writes it.
+
 - Security emails: people are emailed when their password is changed, two-factor authentication is turned off, or an API token is added to their account (also when an admin adds it), with the time and browser, so a change made with someone else's session doesn't go unnoticed.
 
 - VS Code extension dependencies: vscode-languageclient 12 and semver 7.8.6, clearing three moderate npm advisories (minimatch, semver ReDoS). Ships with the next IDE plugin release.
