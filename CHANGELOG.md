@@ -54,6 +54,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- **Gerrit's default branch** is now the one Gerrit names as the project's HEAD. Before, any branch with "main" or "master" in its name ("maintenance", "mainline") could be marked as the default in the branch list.
 - A password sign-in to an account with two-factor authentication wasn't recorded in the audit log (`user.login`), because the code page came up before the sign-in finished. It is now, and the new-browser email works for those accounts too, saying the second factor is still needed.
 
 ### Changed
