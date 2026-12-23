@@ -10,6 +10,8 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- **Outgoing webhook secrets are no longer shown when editing a webhook** (Settings → Webhooks and a repository's Webhooks tab), with the same rule: blank keeps the secret for the same URL, a new URL needs it entered again.
+
 - **The global webhook secret and the SMS API token are no longer shown on Settings → Notifications**: both were in the page in plain text. Leaving the field blank keeps the saved value, but only for the same URL; pointing the webhook or SMS API at another address needs it entered again, so it's never sent to a server it wasn't meant for.
 
 - **A way back in for a locked-out administrator**: `make reset-access EMAIL=admin@example.com` (or `bin/rails codeveira:reset_access` in the app container) sets a new password, unlocks the account and signs it out everywhere; add `RESET_2FA=1` for a lost phone. Before, an only admin with no email for "Forgot your password?" had no way back. It's recorded in the audit log as `user.access_reset_from_console`.
