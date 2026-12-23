@@ -22,6 +22,8 @@ All notable changes to Codeveira are documented here.
 
 ### Changed
 
+- IDE plugins: when Check Connection finds the REST API token expires within a week, it offers **Replace token**. That makes a new token of the same scope through `POST /api/v1/me/token/rotate` and saves it in place of the old one: VS Code in the settings where it was set, JetBrains in the IDE password safe. VS Code also has the command **Codeveira: Replace API Token**. Ships with the next IDE plugin release.
+
 - IDE language server: vscode-languageserver 11 (pairs with the VS Code extension's vscode-languageclient 12); bootsnap 1.27.1.
 
 - Webhooks show how their last delivery went (when, and the receiver's answer or why it couldn't be reached) and have a **Test** button that sends a `test` event right away: repository webhooks, global webhooks (Settings → Webhooks) and the global notification webhook (Settings → Notifications → Webhook). Tests are audited (`webhook.tested`, `settings.notifications_test_webhook`).
