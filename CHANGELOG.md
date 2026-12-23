@@ -22,6 +22,8 @@ All notable changes to Codeveira are documented here.
 
 ### Changed
 
+- Webhooks show how their last delivery went (when, and the receiver's answer or why it couldn't be reached) and have a **Test** button that sends a `test` event right away: repository webhooks, global webhooks (Settings → Webhooks) and the global notification webhook (Settings → Notifications → Webhook). Tests are audited (`webhook.tested`, `settings.notifications_test_webhook`).
+
 - VS Code extension: without `codeveira.lspHost` it no longer shows "Codeveira LSP failed to start" at every start; "Refresh Diagnostics" explains what to set instead of failing with "command not found".
 
 - **Monitoring stack: Grafana Alloy replaces Promtail**, which has had no security fixes since 2026-03-02. If you run `docker-compose.monitoring.yml`, run `docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --remove-orphans` once to drop the old `promtail` container. Also Prometheus 3.17.0, Grafana 13.2.9, Alloy 1.23.0, Loki 3.7.11 and, in `docker-compose.local-model.yml`, Ollama 0.40.25.
