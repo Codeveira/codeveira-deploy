@@ -10,6 +10,8 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- **The web container checks the encryption keys before starting**: when `ACTIVE_RECORD_ENCRYPTION_*` in `.env` aren't the keys the stored data was written with (a restore onto a fresh `.env`, a regenerated key), it stops with a message naming the value it couldn't read, instead of starting and failing later on logins, repository tokens and settings.
+
 - API tokens keep the address they were last used from (REST API and MCP). Settings → API tokens and Edit User show it under "last used", so after a leak you can see whether a token was used from somewhere it shouldn't have been. New column `api_tokens.last_used_ip`.
 - A sign-in from a browser the account hasn't been used from before (password, GitLab, GitHub or VeiraHub) emails its owner with the address and browser. Not for the first browser on record, so nobody gets one just because of the upgrade. Browsers are remembered by a hash of an encrypted cookie, up to 50 per account (new table `known_devices`). VeiraHub sign-ins now also show in Recent Security Activity, and so does a sign-in from a new browser (audit action `user.new_browser`).
 - Profile → Sessions lists the browsers you've signed in from (browser and system, address, last sign-in), marks this one, and lets you **Forget** the others; the next sign-in from a forgotten browser emails you again.
