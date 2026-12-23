@@ -26,6 +26,8 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Last sign-in: recorded for every way of signing in (from this release on) and shown in Settings → Users; new Prometheus metric `codeveira_users_inactive` (enabled people with no sign-in for 90 days).
+
 - **Settings → API Tokens**: every user's active API tokens, the ones used longest ago (or never) first, with scope and repository, and Revoke (audited as `api_token.revoked`).
 
 - Prometheus metric `codeveira_users_without_otp`: enabled people without an authenticator app, for an alert when someone skips two-factor sign-in.
