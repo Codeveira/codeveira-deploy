@@ -4,6 +4,10 @@ All notable changes to Codeveira are documented here.
 
 ## [Unreleased]
 
+### Security
+
+- **MCP: an admin's API token limited to one repository could still list reviews, read reviews and read diffs of every repository** through `list_reviews`, `get_review` and `get_diff`; it now stays in its repository, as it already did in the REST API.
+
 ### Changed
 
 - **Monitoring stack: Grafana Alloy replaces Promtail**, which has had no security fixes since 2026-03-02. If you run `docker-compose.monitoring.yml`, run `docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --remove-orphans` once to drop the old `promtail` container. Also Prometheus 3.17.0, Grafana 13.2.9, Alloy 1.23.0, Loki 3.7.11 and, in `docker-compose.local-model.yml`, Ollama 0.40.25.
