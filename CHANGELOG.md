@@ -54,6 +54,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- **Gitea and Forgejo pull requests merge reliably from Codeveira.** Right after a pull request's branch moves, Gitea answers "Please try again later" for a few seconds while it checks it; Codeveira took that as a failed merge and now tries again (up to three times). Updating a branch that was already up to date (answered as an error by Gitea) now counts as nothing to do rather than a failure.
 - **Gitea and Forgejo diffs are no longer empty.** Codeveira built them from the compare API, which lists a range's commits but carries no patches, so reviews from pushes showed commits without changes and pull-request reviews an empty diff. A commit's diff now comes from its raw `.diff`, a pull request's from the forge's own `pulls/N.diff`, and a range's from its commits' diffs (falling back as before when that can't be had). Checked against Gitea 1.25.
 - **Gerrit reviews now include files in directories.** Gerrit only takes a file's path with its slashes escaped (`lib%2Fa.rb`); Codeveira sent `lib/a.rb`, got 404 and left every such file out of the review's diff, and couldn't open them in the repository browser either. Checked against Gerrit 3.11.
 - **Gerrit's default branch** is read from the project (`master` by Gerrit's own default) instead of assumed to be `main`, which sent blame and file history to a branch that usually didn't exist.
