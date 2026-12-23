@@ -28,6 +28,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- API token expiry reminder: people are emailed once, a week before one of their REST API tokens expires, so a CI job using it doesn't start failing with 401 unannounced (daily at 08:30; not for service accounts or bots).
 - JetBrains plugin: **Check Codeveira Connection** (editor right-click → Codeveira) checks the URL, API token and repository ID, like the VS Code command.
 - REST API: `GET /api/v1/users` (admin token, not limited to one repository) lists accounts with 2FA and last sign-in, for audit scripts.
 - Reset 2FA: an admin can turn off someone's two-factor authentication (lost authenticator) from their user page; they're signed out everywhere and emailed, audited as `user.2fa_reset_by_admin`.
