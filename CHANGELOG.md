@@ -20,6 +20,8 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Prometheus metric `codeveira_users_without_otp`: enabled people without an authenticator app, for an alert when someone skips two-factor sign-in.
+
 - **Dependency vulnerability scanning** (Standard+, off by default): lockfile changes are checked against a local copy of the OSV database. Fill it offline with `docker compose cp all.zip app:/tmp/all.zip && docker compose exec app bin/rails "vulnerabilities:import[/tmp/all.zip]"`, or from Settings → Dependency Scanning, which downloads the public dumps only when you click.
 - **Block on vulnerable dependencies**: a repository setting that holds approval while a Dependency Bot comment is unresolved.
 - **Merge queue** (Enterprise): "Merge when ready" merges approved pull requests one at a time, each brought up to date with its target branch and re-checked by CI first.
