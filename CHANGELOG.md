@@ -6,6 +6,8 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- VS Code extension dependencies: vscode-languageclient 12 and semver 7.8.6, clearing three moderate npm advisories (minimatch, semver ReDoS). Ships with the next IDE plugin release.
+
 - Sign-ins are now in the audit log: `user.login` (password, LDAP, GitHub, GitLab), `user.login_failed` (with the email typed, never the password) and `user.2fa_failed`. Before, only VeiraHub sign-ins were recorded. New Prometheus metric `codeveira_logins_24h{result="ok|failed"}`.
 
 - **MCP: an admin's API token limited to one repository could still list reviews, read reviews and read diffs of every repository** through `list_reviews`, `get_review` and `get_diff`; it now stays in its repository, as it already did in the REST API.
