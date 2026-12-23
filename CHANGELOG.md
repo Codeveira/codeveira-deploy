@@ -29,6 +29,10 @@ All notable changes to Codeveira are documented here.
 
 - **MCP: an admin's API token limited to one repository could still list reviews, read reviews and read diffs of every repository** through `list_reviews`, `get_review` and `get_diff`; it now stays in its repository, as it already did in the REST API.
 
+### Fixed
+
+- A password sign-in to an account with two-factor authentication wasn't recorded in the audit log (`user.login`), because the code page came up before the sign-in finished. It is now, and the new-browser email works for those accounts too, saying the second factor is still needed.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
