@@ -185,7 +185,8 @@
       "datasource": { "type": "prometheus", "uid": "codeveira-prometheus" },
       "targets": [
         { "expr": "codeveira_users_total", "refId": "A", "legendFormat": "{{type}}", "instant": true },
-        { "expr": "codeveira_users_without_otp", "refId": "B", "legendFormat": "no authenticator app", "instant": true }
+        { "expr": "codeveira_users_without_otp", "refId": "B", "legendFormat": "no authenticator app", "instant": true },
+        { "expr": "codeveira_logins_24h{result=\"failed\"}", "refId": "C", "legendFormat": "failed sign-ins (24h)", "instant": true }
       ],
       "options": { "legend": { "displayMode": "table", "placement": "right", "values": ["value"] }, "pieType": "donut" }
     },

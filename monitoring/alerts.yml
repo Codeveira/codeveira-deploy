@@ -26,3 +26,10 @@ groups:
         annotations:
           summary: The Codeveira licence expires within 30 days
           description: Renew it before it runs out; an expired licence drops the instance to the free tier.
+
+      - alert: CodeveiraLoginFailures
+        expr: codeveira_logins_24h{result="failed"} > 50
+        labels: {severity: warning}
+        annotations:
+          summary: Many failed sign-ins to Codeveira in the last 24 hours
+          description: "{{ $value }} failed sign-ins. Check the audit log (user.login_failed, user.2fa_failed) for which accounts and addresses."
