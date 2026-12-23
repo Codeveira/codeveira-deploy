@@ -26,6 +26,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Reset 2FA: an admin can turn off someone's two-factor authentication (lost authenticator) from their user page; they're signed out everywhere and emailed, audited as `user.2fa_reset_by_admin`.
 - Users page: a state filter for people without 2FA, with no sign-in in 90 days, or disabled.
 - Last sign-in: recorded for every way of signing in (from this release on) and shown in Settings → Users; new Prometheus metric `codeveira_users_inactive` (enabled people with no sign-in for 90 days).
 
