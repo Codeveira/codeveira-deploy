@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- **GitHub and GitLab sign-in send a PKCE challenge (S256)**, and both check it, so a code intercepted on its way back can't be redeemed by anyone else. A sign-in started before the upgrade and finished after it fails once; start it again.
 - Slack messages escape `&`, `<` and `>` in review titles, author names, symbol and file names: a title like `<!channel>` no longer pings the whole channel, and `<https://...|Approve>` no longer shows a link under a false name. An admin's own message template keeps its markup.
 - Metric `codeveira_global_webhook_ok` (1/0, the latest global webhook delivery, security notices included) and the alert `CodeveiraGlobalWebhookFailing` in `monitoring/alerts.yml`.
 - A password longer than 72 bytes is refused with a clear message. bcrypt reads only the first 72 bytes, so the rest of such a password was silently ignored.
