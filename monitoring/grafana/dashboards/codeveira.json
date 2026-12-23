@@ -269,6 +269,18 @@
       ],
       "fieldConfig": { "defaults": { "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 10 } }, "overrides": [] },
       "options": { "legend": { "displayMode": "table", "placement": "bottom" } }
+    },
+    {
+      "id": 54,
+      "type": "stat",
+      "title": "Global Webhook (latest delivery)",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 64 },
+      "datasource": { "type": "prometheus", "uid": "codeveira-prometheus" },
+      "targets": [
+        { "expr": "codeveira_global_webhook_ok", "refId": "A", "instant": true }
+      ],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "noValue": "none sent yet", "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }, "mappings": [{ "type": "value", "options": { "0": { "text": "not taken", "color": "red" }, "1": { "text": "delivered", "color": "green" } } }] }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "graphMode": "none", "textMode": "auto" }
     }
   ]
 }
