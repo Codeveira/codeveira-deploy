@@ -22,6 +22,8 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- **Settings → API Tokens**: every user's active API tokens, the ones used longest ago (or never) first, with scope and repository, and Revoke (audited as `api_token.revoked`).
+
 - Prometheus metric `codeveira_users_without_otp`: enabled people without an authenticator app, for an alert when someone skips two-factor sign-in.
 
 - **Dependency vulnerability scanning** (Standard+, off by default): lockfile changes are checked against a local copy of the OSV database. Fill it offline with `docker compose cp all.zip app:/tmp/all.zip && docker compose exec app bin/rails "vulnerabilities:import[/tmp/all.zip]"`, or from Settings → Dependency Scanning, which downloads the public dumps only when you click.
