@@ -55,6 +55,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- **Auto-rebasing a stacked review on Gitea or Forgejo no longer stops at a file the parent review added.** That file was sent as an update without the sha Gitea needs (`422 [SHA]: Required`), so the rebase left the branch with only some of its files. New files are created now, and existing ones are still updated.
 - **`LDAP_START_TLS` and `LDAP_CA_CERT_PATH` can be set in the deploy.** Codeveira supported both (StartTLS on port 389, and checking the LDAP certificate's issuer against your CA), but the compose file, Swarm stack and Helm chart didn't pass them on, so setting them in `.env` had no effect. They're in `.env.example` and the chart's values (`ldapStartTls`, `ldapCaCertPath`) now.
 - **Removed lines starting with `--` no longer vanish from diffs.** A removed SQL or Lua comment (`-- note`) shows in a diff as `--- note`, which was taken for a file header and dropped from the review, and could even replace the file's old name. Lines are now read by the hunk's own line counts. "\ No newline at end of file" is no longer shown as a line of code, the added/removed counts include those lines, Bitbucket Server diffs no longer get an extra blank context line between files, and Compare reads its diff the same way.
 - **Forgejo webhooks are also accepted when signed only with `X-Forgejo-Signature`.** Forgejo 11 still sends `X-Gitea-Signature` too, but Codeveira no longer depends on it.
