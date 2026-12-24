@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- **The Upsource import's "Test connection" now connects to the address it checked**, like the import itself already did. A nameserver answering differently on the second lookup could have pointed it at an internal service.
 - **A Viewer can no longer change a repository's labels**: creating, recolouring and deleting labels (which takes a label off every comment) needs a Reviewer or Admin member of the repository, or an admin. Viewers still see them.
 - **Adding commits to a review needs more than a Viewer role**: only the review's author, a Reviewer or Admin member of the repository, or an admin can do it. Before, any member, a Viewer included, could add commits to anyone's review and so reset every reviewer's decision on it.
 - **GitHub and GitLab sign-in send a PKCE challenge (S256)**, and both check it, so a code intercepted on its way back can't be redeemed by anyone else. A sign-in started before the upgrade and finished after it fails once; start it again.
