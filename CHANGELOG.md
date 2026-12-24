@@ -55,7 +55,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
-- Two people clicking Resolve on the same comment (or one on a page loaded before someone else resolved it) reopened it: the button toggled. It now asks for the state it shows, as the API's `resolved=true/false` already did.
+- Two people clicking Resolve on the same comment (or one on a page loaded before someone else resolved it) reopened it: the button toggled. It now asks for the state it shows, as the API's `resolved=true/false` already did. The same for "Not helpful" on AI suggestions.
 - Two admins editing a repository's settings at once: the second save used to put back, unnoticed, whatever the first had just changed. It is now refused with both sets of values in view (yours in the form, the fields that differ named), and saving again goes through.
 - Slack-format chat notifications no longer @mention anyone in Mattermost: a review titled `@channel ...` pinged the whole channel. An invisible word joiner now follows each `@` in text from users and repositories.
 - Logging in through a VeiraHub's directory counts groups in groups when the hub says so (its "Count groups in groups", for Active Directory nesting), so the hub's rules give the same roles in Codeveira as at the hub.
