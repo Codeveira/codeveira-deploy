@@ -55,6 +55,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- **Removed lines starting with `--` no longer vanish from diffs.** A removed SQL or Lua comment (`-- note`) shows in a diff as `--- note`, which was taken for a file header and dropped from the review, and could even replace the file's old name. Lines are now read by the hunk's own line counts. "\ No newline at end of file" is no longer shown as a line of code, the added/removed counts include those lines, Bitbucket Server diffs no longer get an extra blank context line between files, and Compare reads its diff the same way.
 - **Forgejo webhooks are also accepted when signed only with `X-Forgejo-Signature`.** Forgejo 11 still sends `X-Gitea-Signature` too, but Codeveira no longer depends on it.
 - **A review opened through the REST API is now the same as one opened in the browser.** It takes an optional `branch` (it had none), lists its commits oldest first, is logged in the audit log, and sends the `review.opened` webhook and task-tracker update, which it used to skip. Up to 100 commits, and anything that isn't a commit SHA is refused before the platform is asked.
 - **Bitbucket Server: the first push of a new branch opens a review.** Bitbucket sends an all-zero "from" commit for a new branch, which can't be read from, so no review opened. Codeveira now takes the commits that aren't on the default branch. Up to 100 commits of a push are read (was 25), and a deleted branch is skipped instead of being looked up.
