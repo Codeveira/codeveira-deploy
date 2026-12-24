@@ -55,6 +55,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Upsource import says "found 1 project and 1 user" instead of "1 projects and 1 users".
 - SAST reports (SARIF): a Semgrep finding gets its rule's severity instead of always "warning"; Trivy findings in paths with spaces land on the right file; suppressed (e.g. `nosemgrep`), passing and already-fixed results are no longer posted. Checked against real Semgrep and Trivy reports.
 - **Auto-rebasing a stacked review on Gitea or Forgejo no longer stops at a file the parent review added.** That file was sent as an update without the sha Gitea needs (`422 [SHA]: Required`), so the rebase left the branch with only some of its files. New files are created now, and existing ones are still updated.
 - **`LDAP_START_TLS` and `LDAP_CA_CERT_PATH` can be set in the deploy.** Codeveira supported both (StartTLS on port 389, and checking the LDAP certificate's issuer against your CA), but the compose file, Swarm stack and Helm chart didn't pass them on, so setting them in `.env` had no effect. They're in `.env.example` and the chart's values (`ldapStartTls`, `ldapCaCertPath`) now.
