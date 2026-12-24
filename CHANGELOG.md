@@ -55,6 +55,8 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Email: `SMTP_FROM` written as `Name <address>` made every notification fail (the mail server refused the doubled `<…<…>>` sender); a comma or quote in the sender name set under Settings → Notifications split the From into two addresses. The name in `SMTP_FROM` is now used when no sender name is set. Checked against a real SMTP server with STARTTLS and login.
+- Review ids (`CR-…`) keep the base letter of accented letters in a repository name (`żółw` → `CR-ZOLW-1`, was `CR----W-1`).
 - Upsource import says "found 1 project and 1 user" instead of "1 projects and 1 users".
 - SAST reports (SARIF): a Semgrep finding gets its rule's severity instead of always "warning"; Trivy findings in paths with spaces land on the right file; suppressed (e.g. `nosemgrep`), passing and already-fixed results are no longer posted. Checked against real Semgrep and Trivy reports.
 - **Auto-rebasing a stacked review on Gitea or Forgejo no longer stops at a file the parent review added.** That file was sent as an update without the sha Gitea needs (`422 [SHA]: Required`), so the rebase left the branch with only some of its files. New files are created now, and existing ones are still updated.
