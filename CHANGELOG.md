@@ -10,6 +10,8 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- MCP tools `find_definitions` and `find_references`: where a symbol is defined or used in a repository, from the symbol index.
+- A **Test Veira Seal** button under Settings → Secret Scanning checks the leak-check URL and key.
 - Secret scanning can check findings against Veira Seal (Settings → Secret Scanning: Seal's URL and a key from `veira leakcheck create codeveira`). A finding then names the secret it is, e.g. `shop/prod DB_URL`. It says whether that's the current value, to rotate now, or one already rotated away from. Only an HMAC of the value is sent, and Seal answers with names, never values.
 - `GET /webhooks/ci/review?commit_sha=…`, with the CI webhook token, answers whether a commit is in an approved review and lists the reviews holding it. VeiraForge uses it to deploy only reviewed commits (`requires_review` on an environment).
 
