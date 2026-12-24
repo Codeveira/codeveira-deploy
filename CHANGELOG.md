@@ -55,6 +55,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- LSP server (Neovim and other LSP editors): the "Resolve comment" code action sends `resolved: true`; it toggled, so acting on a diagnostic older than a resolve done in the web UI reopened the comment.
 - Settings → Users: Disable/Enable sets the state the button offers instead of toggling, so an admin clicking Disable on a page shown before another admin disabled a compromised account no longer enables it again.
 - Checklist boxes in comments are set to the state clicked rather than toggled, so two people ticking the same box leave it ticked; and a click on a checklist in the dashboard's comment view is saved (it only changed the box on screen).
 - VS Code and JetBrains plugins: Resolve and Reopen send the state asked for (`resolved: true/false`) instead of toggling, so a comment list shown before someone else resolved a comment no longer reopens it on click.
