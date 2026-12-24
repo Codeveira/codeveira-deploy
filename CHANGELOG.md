@@ -55,6 +55,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Audit log CSV export: a cell starting with a tab or a carriage return gets the leading `'` too (as `=`, `+`, `-`, `@` already did), OWASP's full list for formula injection.
 - Bitbucket Cloud: the repository form asks for an Atlassian API token as `email:api_token` (or a repository/workspace access token) instead of an app password; Atlassian switched app passwords off in June 2026. Repositories still holding an app password need a new token.
 - Microsoft Teams notifications are Adaptive Cards for a Teams workflow webhook ("Post to a channel when a webhook request is received"). Office 365 connectors, which took the old MessageCard, were retired in May 2026; a workflow showed a MessageCard's text without its View Review button. Paste a workflow URL under Settings -> Notifications -> Teams if yours is still a connector one. Text from reviews can no longer become a Markdown link under a false name.
 - Adding a repository or team member, or changing their role, with a role that doesn't exist gave a server error; it is now refused with a message. The same for an unknown repository status in the settings form.
