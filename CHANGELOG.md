@@ -54,6 +54,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- **A review opened through the REST API is now the same as one opened in the browser.** It takes an optional `branch` (it had none), lists its commits oldest first, is logged in the audit log, and sends the `review.opened` webhook and task-tracker update, which it used to skip. Up to 100 commits, and anything that isn't a commit SHA is refused before the platform is asked.
 - **Bitbucket Server: the first push of a new branch opens a review.** Bitbucket sends an all-zero "from" commit for a new branch, which can't be read from, so no review opened. Codeveira now takes the commits that aren't on the default branch. Up to 100 commits of a push are read (was 25), and a deleted branch is skipped instead of being looked up.
 - **Azure DevOps: a branch's tip is read from exactly that branch.** Azure matches branch names by prefix, so looking up a missing `main` could pick up `maintenance` instead. Stacked review rebases, the merge queue and autofix now use only the exact branch. Bitbucket Server lookups also ask for `refs/heads/<branch>`, so a tag with the same name isn't used.
 - **Moving a stacked review onto a new base on Gitea, Forgejo or Azure DevOps now gives the platform's reason when it fails** (e.g. "new base 'x' not exist") instead of a bare status code.
