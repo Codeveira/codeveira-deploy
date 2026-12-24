@@ -54,7 +54,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
-- **The dashboard's Commits tile says why it can't list a repository's commits** (an expired token, the platform unreachable) instead of "No commits found.", which read as an empty repository.
+- **The dashboard's Commits tile and the new review form say why they can't list a repository's commits** (an expired token, the platform unreachable) instead of "No commits found.", which read as an empty repository.
 - **The instance can't be left without an admin.** Removing the only admin who can sign in, or taking their admin rights away, is refused (bots, service accounts and disabled accounts don't count), and an admin can no longer remove their own account from the user's page by mistake.
 - **A Slack, Teams or SMS notification that doesn't go through is now logged.** A revoked or mistyped webhook (answering 404 or 410) or an SMS gateway refusing a number used to drop the message without a trace. And one refused SMS number no longer stops the texts to the numbers after it.
 - **Azure DevOps diffs no longer list folders as files.** Azure's list of a commit's changes includes the folders a change touches (a new file in a new folder lists the folder as added), and each showed up in the review as an empty file.
