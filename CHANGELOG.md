@@ -55,6 +55,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Slack-format chat notifications no longer @mention anyone in Mattermost: a review titled `@channel ...` pinged the whole channel. An invisible word joiner now follows each `@` in text from users and repositories.
 - Logging in through a VeiraHub's directory counts groups in groups when the hub says so (its "Count groups in groups", for Active Directory nesting), so the hub's rules give the same roles in Codeveira as at the hub.
 - Email patches: a series sent with `git send-email` by someone other than its author was credited to the sender; the author's `From:` line at the top of the body now wins, as with `git am`. Messages and diffs no longer keep the mail's CRLF line ends, and a cover letter's description leaves out git's `-- ` signature. Checked with a real `git send-email` series.
 - Reply by email: replies from Gmail, Outlook and Apple Mail (sent as text + HTML) failed and were lost; they now become comments. HTML-only replies are read as text. Outlook's quoted header block (no `>` quoting), attribution lines wrapped over two lines or in Polish (`napisał(a):`, `W dniu … pisze:`) and `-- ` signatures are left out, and the reply address (which works as a credential) is never kept in a comment.
