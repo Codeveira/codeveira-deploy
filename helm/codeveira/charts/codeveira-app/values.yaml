@@ -124,6 +124,11 @@ integrations:
   ldapHost: ""
   ldapPort: "389"
   ldapSsl: "false"
+  # "true": plain port 389, upgraded with StartTLS (most Active Directory).
+  ldapStartTls: ""
+  # The directory's CA bundle, a path inside the pod (mount it), to verify
+  # the LDAP certificate's issuer, not just its hostname.
+  ldapCaCertPath: ""
   ldapBase: ""
   ldapBindDn: ""
   ldapPassword: ""
