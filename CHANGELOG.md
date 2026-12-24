@@ -4,6 +4,10 @@ All notable changes to Codeveira are documented here.
 
 ## [Unreleased]
 
+### Security
+
+- The personal API token (profile → API Token, service accounts, metrics) is now stored only as a SHA-256 digest, like REST API tokens, instead of reversibly encrypted. Existing tokens keep working after the upgrade migration, but none can be shown again. A newly generated token is shown once. If the server starts with other `ACTIVE_RECORD_ENCRYPTION_*` keys than the data was written with, the migration stops instead of breaking every token.
+
 ### Added
 
 - `GET /webhooks/ci/review?commit_sha=…`, with the CI webhook token, answers whether a commit is in an approved review and lists the reviews holding it. VeiraForge uses it to deploy only reviewed commits (`requires_review` on an environment).
