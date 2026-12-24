@@ -55,6 +55,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Email patches: a series sent with `git send-email` by someone other than its author was credited to the sender; the author's `From:` line at the top of the body now wins, as with `git am`. Messages and diffs no longer keep the mail's CRLF line ends, and a cover letter's description leaves out git's `-- ` signature. Checked with a real `git send-email` series.
 - Reply by email: replies from Gmail, Outlook and Apple Mail (sent as text + HTML) failed and were lost; they now become comments. HTML-only replies are read as text. Outlook's quoted header block (no `>` quoting), attribution lines wrapped over two lines or in Polish (`napisał(a):`, `W dniu … pisze:`) and `-- ` signatures are left out, and the reply address (which works as a credential) is never kept in a comment.
 - Email: `SMTP_FROM` written as `Name <address>` made every notification fail (the mail server refused the doubled `<…<…>>` sender); a comma or quote in the sender name set under Settings → Notifications split the From into two addresses. The name in `SMTP_FROM` is now used when no sender name is set. Checked against a real SMTP server with STARTTLS and login.
 - Review ids (`CR-…`) keep the base letter of accented letters in a repository name (`żółw` → `CR-ZOLW-1`, was `CR----W-1`).
