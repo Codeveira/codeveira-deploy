@@ -54,6 +54,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- **Azure DevOps: a branch's tip is read from exactly that branch.** Azure matches branch names by prefix, so looking up a missing `main` could pick up `maintenance` instead. Stacked review rebases, the merge queue and autofix now use only the exact branch.
 - **Moving a stacked review onto a new base on Gitea, Forgejo or Azure DevOps now gives the platform's reason when it fails** (e.g. "new base 'x' not exist") instead of a bare status code.
 - **The dashboard's Commits tile and the new review form say why they can't list a repository's commits** (an expired token, the platform unreachable) instead of "No commits found.", which read as an empty repository.
 - **The instance can't be left without an admin.** Removing the only admin who can sign in, or taking their admin rights away, is refused (bots, service accounts and disabled accounts don't count), and an admin can no longer remove their own account from the user's page by mistake.
