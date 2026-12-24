@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Secret Scanning Bot comments are marked warning, or error for a current Veira Seal secret, so the review page's severity filter shows them.
 - MCP tools `find_definitions` and `find_references`: where a symbol is defined or used in a repository, from the symbol index.
 - A **Test Veira Seal** button under Settings → Secret Scanning checks the leak-check URL and key.
 - Secret scanning can check findings against Veira Seal (Settings → Secret Scanning: Seal's URL and a key from `veira leakcheck create codeveira`). A finding then names the secret it is, e.g. `shop/prod DB_URL`. It says whether that's the current value, to rotate now, or one already rotated away from. Any other Seal secret pasted into a change is flagged too, whatever its format: the added lines' strings go to Seal once per review. Only HMACs of the values are sent, and Seal answers with names, never values.
