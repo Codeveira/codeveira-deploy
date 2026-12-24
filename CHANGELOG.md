@@ -54,6 +54,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- **Moving a stacked review onto a new base on Gitea, Forgejo or Azure DevOps now gives the platform's reason when it fails** (e.g. "new base 'x' not exist") instead of a bare status code.
 - **The dashboard's Commits tile and the new review form say why they can't list a repository's commits** (an expired token, the platform unreachable) instead of "No commits found.", which read as an empty repository.
 - **The instance can't be left without an admin.** Removing the only admin who can sign in, or taking their admin rights away, is refused (bots, service accounts and disabled accounts don't count), and an admin can no longer remove their own account from the user's page by mistake.
 - **A Slack, Teams or SMS notification that doesn't go through is now logged.** A revoked or mistyped webhook (answering 404 or 410) or an SMS gateway refusing a number used to drop the message without a trace. And one refused SMS number no longer stops the texts to the numbers after it.
