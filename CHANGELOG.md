@@ -55,6 +55,8 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Two-factor sign-in: each authenticator code works once. The same code again is refused while the app still shows it (RFC 6238 section 5.2). Migration adds `users.otp_last_used_at`.
+- Two-factor recovery codes. Turning 2FA on shows ten one-time codes, once. The verify page has **Lost your phone? Use a recovery code**. Each use is emailed to the owner and audited as `user.2fa_recovery_code_used`, with the number left. The Profile page shows how many are left and makes a new set in exchange for a code from the app (`user.2fa_recovery_codes_regenerated`). Accounts that already had 2FA start with none. Migration adds `users.otp_recovery_codes` (SHA-256 digests). Until now, a lost phone needed an administrator.
 - Security keys: a key whose signature counter went back, which is how WebAuthn spots a copied key, now gets its own message ("remove it on your profile and add it again"). The audit log records it as `reason: key counter went back (possible copy)` instead of the generic "That key wasn't accepted". New browser test: Chromium's virtual authenticator adds a key on the profile page, signs in with it at the verify step, and checks that the copy is refused.
 - LSP server (Neovim and other LSP editors): the "Resolve comment" code action sends `resolved: true`; it toggled, so acting on a diagnostic older than a resolve done in the web UI reopened the comment.
 - Settings → Users: Disable/Enable sets the state the button offers instead of toggling, so an admin clicking Disable on a page shown before another admin disabled a compromised account no longer enables it again.
