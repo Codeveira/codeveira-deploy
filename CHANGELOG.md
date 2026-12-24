@@ -55,6 +55,8 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Settings → Users: Disable/Enable sets the state the button offers instead of toggling, so an admin clicking Disable on a page shown before another admin disabled a compromised account no longer enables it again.
+- Checklist boxes in comments are set to the state clicked rather than toggled, so two people ticking the same box leave it ticked; and a click on a checklist in the dashboard's comment view is saved (it only changed the box on screen).
 - VS Code and JetBrains plugins: Resolve and Reopen send the state asked for (`resolved: true/false`) instead of toggling, so a comment list shown before someone else resolved a comment no longer reopens it on click.
 - Audit log CSV export: a cell starting with a tab or a carriage return gets the leading `'` too (as `=`, `+`, `-`, `@` already did), OWASP's full list for formula injection.
 - Bitbucket Cloud: the repository form asks for an Atlassian API token as `email:api_token` (or a repository/workspace access token) instead of an app password; Atlassian switched app passwords off in June 2026. Repositories still holding an app password need a new token.
