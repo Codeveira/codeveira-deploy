@@ -55,6 +55,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Security keys: a key whose signature counter went back, which is how WebAuthn spots a copied key, now gets its own message ("remove it on your profile and add it again"). The audit log records it as `reason: key counter went back (possible copy)` instead of the generic "That key wasn't accepted". New browser test: Chromium's virtual authenticator adds a key on the profile page, signs in with it at the verify step, and checks that the copy is refused.
 - LSP server (Neovim and other LSP editors): the "Resolve comment" code action sends `resolved: true`; it toggled, so acting on a diagnostic older than a resolve done in the web UI reopened the comment.
 - Settings → Users: Disable/Enable sets the state the button offers instead of toggling, so an admin clicking Disable on a page shown before another admin disabled a compromised account no longer enables it again.
 - Checklist boxes in comments are set to the state clicked rather than toggled, so two people ticking the same box leave it ticked; and a click on a checklist in the dashboard's comment view is saved (it only changed the box on screen).
