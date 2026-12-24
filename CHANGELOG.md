@@ -55,6 +55,8 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Security: every page now runs only scripts from Codeveira itself or carrying the session's nonce. The Content Security Policy no longer has `'unsafe-inline'` for scripts, so markup slipped into a page can't run JavaScript. About 240 `onclick="..."`-style handlers became `data-on-click` attributes served by one script (app/javascript/inline_actions.js). Confirmation buttons use `data-confirm-click`. A test fails if a view gains an inline handler or a `<script>` without the nonce.
+- Security: the Ctrl+K file finder put file paths into an `onclick` with `encodeURI`, which leaves `'` alone. A file in a repository named with a quote could run JavaScript in the finder.
 - Pages under the strict script policy (sign-in, password reset, 2FA) turn off Turbo. A Turbo link between two of them, such as "Back to sign in", inserted the next page's scripts with a nonce the current policy didn't allow, so the theme script there didn't run.
 - Security: the outbound URL guard (webhooks, AI endpoints, repository hosts, task trackers) compared only the exact strings 127.0.0.1, ::1 and 0.0.0.0. `127.1`, `0x7f000001`, `2130706433`, `127.0.0.2`, `[::ffff:127.0.0.1]` and link-local addresses other than 169.254.169.254 all got through. It now blocks all of 127/8, 0/8, `::`, link-local and IPv4-mapped forms, and refuses to connect to a host it couldn't resolve itself. Private networks are still allowed. The Upsource import guard also blocks IPv4-mapped private addresses and fe80::/10.
 - Security: the 2FA code page now uses the same strict script policy as the sign-in page. Until the code or security key is given it also hides the nav, search and notifications, since the user isn't fully signed in yet.
