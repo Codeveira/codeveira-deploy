@@ -4,6 +4,10 @@ All notable changes to Codeveira are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `GET /webhooks/ci/review?commit_sha=…`, with the CI webhook token, answers whether a commit is in an approved review and lists the reviews holding it. VeiraForge uses it to deploy only reviewed commits (`requires_review` on an environment).
+
 ### IDE plugins 1.2.0
 
 - **VS Code extension 1.2.0 and JetBrains plugin 1.2.0 in `ide-plugins/`**: Check Connection (the URL, API token and repository ID: whose token it is, whether it's read-only, the repository it reaches) and **Replace token** when the token expires within a week; VS Code also gets the command *Codeveira: Replace API Token*. They need this release of the server (`GET /api/v1/me`, `POST /api/v1/me/token/rotate`).
