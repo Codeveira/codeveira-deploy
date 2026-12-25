@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- A Slack or Teams message that doesn't get through (a revoked or mistyped webhook URL) is listed in Settings → Needs attention until one does, instead of only in the log.
 - Settings → Needs attention gets a `tls` kind: the HTTPS certificate failing to be issued or renewed (automatic modes), and the certificate in use expiring within 14 days. The CodeveiraNeedsAttention alert includes it.
 - Settings → Needs attention lists a git platform (or CI tool) whose webhooks were refused for a wrong secret or token in the last hour: their events are otherwise silently lost.
 - Settings → Needs attention (kind `jobs`) lists background jobs Sidekiq gave up on in the last 7 days, with the latest one's job and error, e.g. an email the mail server refused.
