@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Needs attention (kind `tls`) warns 30 days before the CA certificate in `LDAP_CA_CERT_PATH` runs out.
 - A Slack or Teams message that doesn't get through (a revoked or mistyped webhook URL) is listed in Settings → Needs attention until one does, instead of only in the log.
 - Settings → Needs attention gets a `tls` kind: the HTTPS certificate failing to be issued or renewed (automatic modes), and the certificate in use expiring within 14 days. The CodeveiraNeedsAttention alert includes it.
 - Settings → Needs attention lists a git platform (or CI tool) whose webhooks were refused for a wrong secret or token in the last hour: their events are otherwise silently lost.
