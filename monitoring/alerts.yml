@@ -34,6 +34,21 @@ groups:
           summary: The Codeveira licence expires within 30 days
           description: Renew it before it runs out; an expired licence drops the instance to the free tier.
 
+      - alert: CodeveiraSealSecretInReview
+        expr: codeveira_secret_findings_open{severity="error"} > 0
+        labels: {severity: critical}
+        annotations:
+          summary: An open review adds the current value of a Veira Seal secret
+          description: "{{ $value }} unresolved Secret Scanning Bot finding(s) name a current Veira Seal secret. Rotate it in Seal, then resolve the comment."
+
+      - alert: CodeveiraSealLeakCheckFailing
+        expr: codeveira_veiraseal_leakcheck_ok == 0
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: Codeveira can't ask Veira Seal which secret a finding is
+          description: Secret scanning still works, but without Seal's names and without catching Seal secrets that have no known format. See Settings → Secret Scanning and press Test Veira Seal.
+
       - alert: CodeveiraLoginFailures
         expr: codeveira_logins_24h{result="failed"} > 50
         labels: {severity: warning}
