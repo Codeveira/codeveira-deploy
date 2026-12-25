@@ -67,8 +67,9 @@ groups:
       - alert: CodeveiraNeedsAttention
         # What Settings → Needs attention lists that the other alerts don't
         # cover: admins without a second factor, API tokens (unused, or
-        # outliving the lifetime limit), calls to VeiraHub failing.
-        expr: codeveira_attention_items{kind=~"two_factor|token|veirahub"} > 0
+        # outliving the lifetime limit), calls to VeiraHub, the global
+        # webhook or the Veira Seal leak check failing.
+        expr: codeveira_attention_items{kind=~"two_factor|token|veirahub|integration"} > 0
         for: 6h
         labels: {severity: info}
         annotations:
