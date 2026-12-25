@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Needs attention also counts API tokens that still work but haven't been used for 90 days.
 - The sign-in settings reported to VeiraHub include how many admins have no second factor.
 - Settings shows what needs attention: an access review over 90 days old (or none), admins without a second factor, and an expired licence.
 - Reply-by-email addresses now carry a short signed token that expires after 180 days and is no longer derived from the password hash. Replies to mails sent before the upgrade keep working until 1 July 2027.
