@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- `GET /api/v1/attention` (admin): what Settings → Needs attention lists, with kind and page, for scripts.
 - Metric `codeveira_attention_items{kind}` and alert CodeveiraNeedsAttention: what Settings → Needs attention lists, for one alert.
 - Settings → Needs attention says when the last 3 or more calls to VeiraHub failed, and why.
 - Settings → API Tokens: "Shorten tokens already made to the limit" ends every token outliving the lifetime limit at it. Audited as `settings.api_token_max_days_applied`.
