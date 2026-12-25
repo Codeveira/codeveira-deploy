@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- A task tracker (Jira, YouTrack, Mantis, Bugzilla) refusing the latest ticket update (e.g. an expired API token) is listed in Settings → Needs attention until one goes through.
 - Settings → Needs attention (kind `tls`) warns 30 days before the CA certificate in `LDAP_CA_CERT_PATH` runs out.
 - A Slack or Teams message that doesn't get through (a revoked or mistyped webhook URL) is listed in Settings → Needs attention until one does, instead of only in the log.
 - Settings → Needs attention gets a `tls` kind: the HTTPS certificate failing to be issued or renewed (automatic modes), and the certificate in use expiring within 14 days. The CodeveiraNeedsAttention alert includes it.
