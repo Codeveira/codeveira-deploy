@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Connected to VeiraHub v0.54.0 or later, Codeveira replaces its Tool API token about every 90 days on its own (the old one works for another hour).
 - Settings → Needs attention lists API tokens made before the lifetime limit that outlive it.
 - Settings → API Tokens → Longest a token may work: every API token made or replaced from then on works at most that many days ("never" included). Tokens already made keep their expiry. Audited as `settings.api_token_max_days_updated`.
 - Settings → Needs attention also counts API tokens that still work but haven't been used for 90 days.
