@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Needs attention lists a git platform whose latest push or pull request event failed to process (e.g. the platform token can't read the repository any more), until one goes through; Webhook Deliveries retries it.
 - `GET /api/v1/attention` gives each item's full `url` when `APP_HOST` is set, for a chat bot or an email.
 - Settings → Needs attention (kind `jobs`) lists the latest semantic analysis or symbol indexing having failed (the analyzer or indexer service down, say), until one succeeds.
 - An AI bot whose AI service didn't answer its latest review (e.g. an invalid API key, the model server down) is listed in Settings → Needs attention, besides the comment on that review, until a review goes through.
