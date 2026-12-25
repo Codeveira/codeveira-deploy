@@ -1,7 +1,7 @@
 {
   "id": null,
   "uid": "codeveira-overview",
-  "title": "Codeveira \u2014 Review Health & Bottlenecks",
+  "title": "Codeveira — Review Health & Bottlenecks",
   "description": "Review throughput, cycle time, and per-reviewer bottleneck detection, scraped from Codeveira's /metrics endpoint.",
   "tags": [
     "codeveira"
@@ -371,12 +371,12 @@
         {
           "expr": "codeveira_cycle_time_p50_seconds",
           "refId": "A",
-          "legendFormat": "p50 \u2014 {{repository}}"
+          "legendFormat": "p50 — {{repository}}"
         },
         {
           "expr": "codeveira_cycle_time_p90_seconds",
           "refId": "B",
-          "legendFormat": "p90 \u2014 {{repository}}"
+          "legendFormat": "p90 — {{repository}}"
         }
       ],
       "fieldConfig": {
@@ -400,7 +400,7 @@
     {
       "id": 30,
       "type": "bargauge",
-      "title": "Reviewer Backlog \u2014 Pending Assignments",
+      "title": "Reviewer Backlog — Pending Assignments",
       "description": "Open reviews currently awaiting each human reviewer. Sustained high values indicate a bottleneck.",
       "gridPos": {
         "h": 8,
@@ -458,8 +458,8 @@
     {
       "id": 31,
       "type": "table",
-      "title": "Reviewer Backlog \u2014 Stale (>7d pending)",
-      "description": "Assignments nobody has acted on in over a week \u2014 the clearest single signal of who is currently blocking reviews.",
+      "title": "Reviewer Backlog — Stale (>7d pending)",
+      "description": "Assignments nobody has acted on in over a week — the clearest single signal of who is currently blocking reviews.",
       "gridPos": {
         "h": 8,
         "w": 12,
@@ -525,7 +525,7 @@
     {
       "id": 40,
       "type": "bargauge",
-      "title": "Reviewer Decision Time \u2014 p50 (last 30d)",
+      "title": "Reviewer Decision Time — p50 (last 30d)",
       "description": "Median time from being assigned to actually approving/rejecting.",
       "gridPos": {
         "h": 8,
@@ -567,7 +567,7 @@
     {
       "id": 41,
       "type": "bargauge",
-      "title": "Reviewer Decision Time \u2014 p90 (last 30d)",
+      "title": "Reviewer Decision Time — p90 (last 30d)",
       "gridPos": {
         "h": 8,
         "w": 12,
@@ -881,7 +881,7 @@
       "id": 71,
       "type": "table",
       "title": "Tech Debt Findings by Repository (all time)",
-      "description": "Cumulative dead-code/duplicate-code/flaky-CI findings per repository \u2014 where the debt has actually piled up.",
+      "description": "Cumulative dead-code/duplicate-code/flaky-CI findings per repository — where the debt has actually piled up.",
       "gridPos": {
         "h": 8,
         "w": 12,
@@ -953,7 +953,7 @@
       "id": 72,
       "type": "timeseries",
       "title": "Tech Debt Findings Trend (7d window, by kind)",
-      "description": "Sum across all repositories of the rolling 7-day findings count, sampled each scrape \u2014 shows whether debt is trending up or down over time.",
+      "description": "Sum across all repositories of the rolling 7-day findings count, sampled each scrape — shows whether debt is trending up or down over time.",
       "gridPos": {
         "h": 8,
         "w": 24,
@@ -1096,6 +1096,59 @@
               }
             ]
           }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 74,
+      "type": "stat",
+      "title": "Needs attention",
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 12,
+        "y": 64
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "codeveira-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "sum(codeveira_attention_items)",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "description": "Items at the top of the Settings page; by kind in codeveira_attention_items."
         },
         "overrides": []
       },
