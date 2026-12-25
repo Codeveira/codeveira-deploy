@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- `upgrade.sh` refuses to start with under 2 GB free where the backup goes or where Docker keeps images and volumes (a disk filled halfway leaves Postgres unable to write); `SKIP_DISK_CHECK=1` overrides.
 - `/metrics` gets `codeveira_database_size_bytes` and `codeveira_database_table_size_bytes{table}` (the 8 largest).
 - Each audit event's place in the hash chain, `seq` and `chain_hash`, goes to the audit webhook with it and is in the CSV/JSON export, so a copy elsewhere tells the log was rewritten.
 - The audit log is a hash chain: each new event is numbered and hashed with the one before it, so changing or removing one shows. A daily job checks it (Settings → Audit Log → Check now any time); one that doesn't check out is in Needs attention (new kind `audit`), with metrics `codeveira_audit_check_ok` and `codeveira_audit_check_timestamp_seconds`. Events from before aren't in the chain.

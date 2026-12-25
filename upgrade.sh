@@ -40,6 +40,24 @@ exec 9>"$LOCK_FILE"
 flock -n 9 || fail "another deploy operation (rollout.sh/upgrade.sh) is already running against this compose project -- refusing to start a second one concurrently."
 export CODEVEIRA_DEPLOY_LOCKED=1
 
+# A backup and new images both need room, and a disk filled halfway
+# through leaves Postgres unable to write. Refuse to start with under 2 GB
+# where the backup goes or where Docker keeps images and volumes;
+# SKIP_DISK_CHECK=1 overrides.
+disk_free_kb() { df -Pk "$1" 2>/dev/null | awk 'NR == 2 { print $4 }'; }
+if [ "${SKIP_DISK_CHECK:-}" != 1 ]; then
+  mkdir -p ./backup
+  for dir in ./backup "$(docker info --format '{{.DockerRootDir}}' 2>/dev/null)"; do
+    [ -n "$dir" ] && [ -d "$dir" ] || continue
+    free_kb="$(disk_free_kb "$dir")"
+    [ -n "$free_kb" ] || continue
+    if [ "$free_kb" -lt 1953125 ]; then
+      fail "only $((free_kb / 1024)) MB free where $dir is: free some up first (old backups in ./backup, docker image prune), or SKIP_DISK_CHECK=1 to go ahead anyway."
+    fi
+    log "disk: $((free_kb / 1024)) MB free where $dir is"
+  done
+fi
+
 log "step 1/3: backup"
 ./backup.sh
 

@@ -75,7 +75,7 @@ This needs the bundled nginx in front, since it relies on scaling `app` to two c
 
 ### One-command upgrade with backup (`upgrade.sh` / `make upgrade`)
 
-`upgrade.sh` chains the whole upgrade: it runs `backup.sh` first (see [Redis Data & Backup](#redis-data--backup) below — aborting immediately if the backup fails), then updates `app`/`sidekiq` the same way as above (zero-downtime via `rollout.sh`, or the plain path if `docker-compose.byo-proxy.yml` is detected), then pulls and recreates every remaining service (`indexer`, `lint-runner`, `lsp`, the `semantic-analysis-*` pair for each language).
+`upgrade.sh` chains the whole upgrade: it first refuses to start with under 2 GB free where the backup goes or where Docker keeps images and volumes (`SKIP_DISK_CHECK=1` overrides), then runs `backup.sh` (see [Redis Data & Backup](#redis-data--backup) below — aborting immediately if the backup fails), then updates `app`/`sidekiq` the same way as above (zero-downtime via `rollout.sh`, or the plain path if `docker-compose.byo-proxy.yml` is detected), then pulls and recreates every remaining service (`indexer`, `lint-runner`, `lsp`, the `semantic-analysis-*` pair for each language).
 
 ```bash
 ./upgrade.sh
