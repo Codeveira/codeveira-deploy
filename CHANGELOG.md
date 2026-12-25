@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Needs attention: the last database backup failing (kind `backup`, also in the CodeveiraNeedsAttention alert).
 - Weekly email of what needs attention (Settings, off by default): every enabled admin gets the list on Mondays while something is on it.
 - Needs attention: a repository or global outgoing webhook whose last delivery failed.
 - Needs attention (and `codeveira_attention_items{kind="integration"}`): a failing global webhook or Veira Seal leak check.
