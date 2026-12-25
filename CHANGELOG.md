@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings shows what needs attention: an access review over 90 days old (or none), admins without a second factor, and an expired licence.
 - Reply-by-email addresses now carry a short signed token that expires after 180 days and is no longer derived from the password hash. Replies to mails sent before the upgrade keep working until 1 July 2027.
 - Connected to VeiraHub v0.45 or newer, Codeveira reports its own sign-in settings to the hub when they change, and hourly: required 2FA, idle logout, disabling unused accounts, last access review. The hub shows them on its page. An older hub is left alone.
 - The default ADMIN_PASSWORD for db:seed is now `change-me-before-first-run`, and the demo accounts use `demo-pass-2026`. The old `changeme123` and `password123` don't pass the new password check. Change ADMIN_PASSWORD in an .env copied from an older .env.example before the first db:seed. An existing admin isn't touched.
