@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Audit: changing or removing the audit-log webhook (`settings.audit_webhook_updated` / `removed`) and downloading the audit log (`settings.audit_log_exported`) are recorded; before, neither was.
 - `GET /api/v1/attention` (admin): what Settings → Needs attention lists, with kind and page, for scripts.
 - Metric `codeveira_attention_items{kind}` and alert CodeveiraNeedsAttention: what Settings → Needs attention lists, for one alert.
 - Settings → Needs attention says when the last 3 or more calls to VeiraHub failed, and why.
