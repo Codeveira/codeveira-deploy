@@ -63,3 +63,14 @@ groups:
         annotations:
           summary: Many failed sign-ins to Codeveira in the last 24 hours
           description: "{{ $value }} failed sign-ins. Check the audit log (user.login_failed, user.2fa_failed) for which accounts and addresses."
+
+      - alert: CodeveiraNeedsAttention
+        # What Settings → Needs attention lists that the other alerts don't
+        # cover: admins without a second factor, API tokens (unused, or
+        # outliving the lifetime limit), calls to VeiraHub failing.
+        expr: codeveira_attention_items{kind=~"two_factor|token|veirahub"} > 0
+        for: 6h
+        labels: {severity: info}
+        annotations:
+          summary: "Codeveira: {{ $value }} {{ $labels.kind }} item(s) need attention"
+          description: The top of the Settings page lists them, each linked to where it's fixed.
