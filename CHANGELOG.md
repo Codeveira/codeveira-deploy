@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- A GitLab repository whose polling for new pushes fails (an expired token, say) is listed in Settings → Needs attention until a poll succeeds.
 - Settings → Needs attention lists a git platform whose latest push or pull request event failed to process (e.g. the platform token can't read the repository any more), until one goes through; Webhook Deliveries retries it.
 - `GET /api/v1/attention` gives each item's full `url` when `APP_HOST` is set, for a chat bot or an email.
 - Settings → Needs attention (kind `jobs`) lists the latest semantic analysis or symbol indexing having failed (the analyzer or indexer service down, say), until one succeeds.
