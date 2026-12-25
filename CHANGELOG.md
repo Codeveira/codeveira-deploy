@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Needs attention says when the last 3 or more calls to VeiraHub failed, and why.
 - Settings → API Tokens: "Shorten tokens already made to the limit" ends every token outliving the lifetime limit at it. Audited as `settings.api_token_max_days_applied`.
 - Connected to VeiraHub v0.54.0 or later, Codeveira replaces its Tool API token about every 90 days on its own (the old one works for another hour).
 - Settings → Needs attention lists API tokens made before the lifetime limit that outlive it.
