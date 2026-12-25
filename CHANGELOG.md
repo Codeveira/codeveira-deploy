@@ -10,6 +10,8 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- With VeiraHub v0.70+, the hub's saved baseline (What each tool should ask) applies wherever it's stricter than Codeveira's own settings: two-factor login, idle sign-out, disabling unused accounts, the API token limit, the access review interval and the breached-password check. Settings → Users and API tokens show what the hub sets.
+- Settings → Users → Breached passwords: optionally refuse a new password that's in a known data breach, by asking Have I Been Pwned with k-anonymity. Off by default; if the service can't be reached the password goes through. Audited as `settings.breached_check_updated`.
 - The sign-out after a while without use (4 hours, or Settings → Users) now applies to a "Remember me" sign-in too: its cookie lasts that long from the last request and is renewed while in use, so it outlives closing the browser but not the same time without use (it used to last two weeks).
 - Settings → Needs attention says when there's been no database backup since the last but one scheduled time (with a licence that has backups): Sidekiq's cron jobs not running, or a backup killed halfway that left its status "running".
 - Settings → Backup & Restore writes each dump as `.partial` and renames it once whole: one cut off by a full disk or a restarted worker is no longer listed, offered for restore, or counted by the rotation (which could drop a good backup for it).
