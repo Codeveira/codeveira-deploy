@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Users → Signing out idle sessions: a browser session ends after the set minutes without a request (15 to 1440; 0 keeps Devise's 4 hours). Audited as settings.idle_logout_updated.
 - A session from a VeiraHub login now also ends after the hub's idle time (session.idle_minutes in its pushed configuration), not only after its maximum length.
 - New passwords need 12 characters (was 8), as in VeiraForge, Veira Seal and VeiraHub. One that's too easy to guess is refused: common ones, simple patterns, or your username, name or email with digits around it (NIST SP 800-63B). Checked locally. Existing passwords keep working.
 - Settings → Users → Accounts nobody uses: disable an account after N days (30–3650) with no sign-in and no API call (legacy tokens count too). Admins, service accounts and AI bots are left out. A week ahead there's a one-time email and a list on the page. The account stays disabled through VeiraHub until an admin enables it, which restarts the count. Audited as `user.disabled_inactive`; metric `codeveira_users_soon_disabled`.
