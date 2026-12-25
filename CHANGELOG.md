@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- `GET /api/v1/attention` gives each item's full `url` when `APP_HOST` is set, for a chat bot or an email.
 - Settings → Needs attention (kind `jobs`) lists the latest semantic analysis or symbol indexing having failed (the analyzer or indexer service down, say), until one succeeds.
 - An AI bot whose AI service didn't answer its latest review (e.g. an invalid API key, the model server down) is listed in Settings → Needs attention, besides the comment on that review, until a review goes through.
 - A task tracker (Jira, YouTrack, Mantis, Bugzilla) refusing the latest ticket update (e.g. an expired API token) is listed in Settings → Needs attention until one goes through.
