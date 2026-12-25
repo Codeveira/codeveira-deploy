@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Access Review: every account with how it signs in, its second factor, last sign-in and repository roles, as a page and a CSV, and a record of each review (audit log, `codeveira_access_review_last_timestamp_seconds`, alert CodeveiraAccessReviewOverdue).
 - The Veira Seal sweep checks commit messages too, and says which commit holds the secret.
 - Metrics `codeveira_secret_findings_open{severity}` and `codeveira_veiraseal_leakcheck_ok`, with alerts CodeveiraSealSecretInReview and CodeveiraSealLeakCheckFailing.
 - Settings → Secret Scanning shows when Veira Seal was last asked, and why the last lookup failed if it did.

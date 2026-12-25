@@ -49,6 +49,14 @@ groups:
           summary: Codeveira can't ask Veira Seal which secret a finding is
           description: Secret scanning still works, but without Seal's names and without catching Seal secrets that have no known format. See Settings → Secret Scanning and press Test Veira Seal.
 
+      - alert: CodeveiraAccessReviewOverdue
+        # 90 days here; change it to your policy. Nothing is blocked.
+        expr: time() - codeveira_access_review_last_timestamp_seconds > 90 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: Access to Codeveira hasn't been reviewed in 90 days
+          description: Go through Settings → Access Review, fix what's wrong, and press "I reviewed this list".
+
       - alert: CodeveiraLoginFailures
         expr: codeveira_logins_24h{result="failed"} > 50
         labels: {severity: warning}
