@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- An AI bot whose AI service didn't answer its latest review (e.g. an invalid API key, the model server down) is listed in Settings → Needs attention, besides the comment on that review, until a review goes through.
 - A task tracker (Jira, YouTrack, Mantis, Bugzilla) refusing the latest ticket update (e.g. an expired API token) is listed in Settings → Needs attention until one goes through.
 - Settings → Needs attention (kind `tls`) warns 30 days before the CA certificate in `LDAP_CA_CERT_PATH` runs out.
 - A Slack, Teams or SMS message that doesn't get through (a revoked or mistyped webhook URL) is listed in Settings → Needs attention until one does, instead of only in the log.
