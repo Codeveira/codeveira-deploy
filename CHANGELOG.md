@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- `backup.sh` writes each dump as `.partial` and renames it once whole, so one cut off by a full disk or a killed script never looks like a backup; leftover `.partial` files go with the next run.
 - `upgrade.sh` refuses to start with under 2 GB free where the backup goes or where Docker keeps images and volumes (a disk filled halfway leaves Postgres unable to write); `SKIP_DISK_CHECK=1` overrides.
 - `/metrics` gets `codeveira_database_size_bytes` and `codeveira_database_table_size_bytes{table}` (the 8 largest).
 - Each audit event's place in the hash chain, `seq` and `chain_hash`, goes to the audit webhook with it and is in the CSV/JSON export, so a copy elsewhere tells the log was rewritten.

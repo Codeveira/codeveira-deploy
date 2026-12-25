@@ -42,12 +42,15 @@ chmod 0700 "$BACKUP_DIR"
 # --- Postgres ---------------------------------------------------------------
 dump_path="$BACKUP_DIR/codeveira_${TIMESTAMP}.dump"
 log "dumping Postgres to $dump_path ..."
-if ! docker compose exec -T db pg_dump -U codereview -Fc codereview > "$dump_path"; then
-  rm -f "$dump_path"
+# Written as .partial and renamed once whole: a dump cut off by a full disk
+# or a killed script never looks like a backup (restore.sh, the pruning).
+trap 'rm -f "$dump_path.partial"; if [ -n "${redis_path:-}" ]; then rm -f "$redis_path.partial"; fi' EXIT
+if ! docker compose exec -T db pg_dump -U codereview -Fc codereview > "$dump_path.partial"; then
   fail "pg_dump failed."
 fi
-[ -s "$dump_path" ] || { rm -f "$dump_path"; fail "pg_dump produced an empty file."; }
-chmod 0600 "$dump_path"
+[ -s "$dump_path.partial" ] || fail "pg_dump produced an empty file."
+chmod 0600 "$dump_path.partial"
+mv "$dump_path.partial" "$dump_path"
 log "Postgres dump OK ($(du -h "$dump_path" | cut -f1))."
 
 # --- Redis -------------------------------------------------------------------
@@ -73,17 +76,18 @@ log "archiving ./redis to $redis_path ..."
 # 0600, which the invoking host user usually can't read directly off the
 # ./redis bind mount -- tar inside the container instead (docker compose
 # exec runs as root there) and stream the archive out over stdout.
-if ! docker compose exec -T redis tar czf - -C /data . > "$redis_path"; then
-  rm -f "$redis_path"
+if ! docker compose exec -T redis tar czf - -C /data . > "$redis_path.partial"; then
   fail "tar of ./redis failed."
 fi
-[ -s "$redis_path" ] || { rm -f "$redis_path"; fail "Redis archive is empty."; }
-chmod 0600 "$redis_path"
+[ -s "$redis_path.partial" ] || fail "Redis archive is empty."
+chmod 0600 "$redis_path.partial"
+mv "$redis_path.partial" "$redis_path"
 log "Redis snapshot OK ($(du -h "$redis_path" | cut -f1))."
 
 # --- Rotation ----------------------------------------------------------------
 log "pruning backups older than ${RETENTION_DAYS}d..."
 find "$BACKUP_DIR" -maxdepth 1 -name 'codeveira_*.dump' -mtime "+${RETENTION_DAYS}" -print -delete
 find "$BACKUP_DIR" -maxdepth 1 -name 'redis_*.tar.gz' -mtime "+${RETENTION_DAYS}" -print -delete
+find "$BACKUP_DIR" -maxdepth 1 -name '*.partial' -mmin +60 -print -delete
 
 log "done: $dump_path, $redis_path"
