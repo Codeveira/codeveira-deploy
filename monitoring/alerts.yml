@@ -69,7 +69,7 @@ groups:
         # cover: admins without a second factor, API tokens (unused, or
         # outliving the lifetime limit), calls to VeiraHub, the global
         # webhook or the Veira Seal leak check failing.
-        expr: codeveira_attention_items{kind=~"two_factor|token|veirahub|integration|backup"} > 0
+        expr: codeveira_attention_items{kind=~"two_factor|token|veirahub|integration|backup|jobs"} > 0
         for: 6h
         labels: {severity: info}
         annotations:
