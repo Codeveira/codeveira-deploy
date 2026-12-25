@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Users → Accounts nobody uses: disable an account after N days (30–3650) with no sign-in and no API call (legacy tokens count too). Admins, service accounts and AI bots are left out. A week ahead there's a one-time email and a list on the page. The account stays disabled through VeiraHub until an admin enables it, which restarts the count. Audited as `user.disabled_inactive`; metric `codeveira_users_soon_disabled`.
 - Settings → Access Review: every account with how it signs in, its second factor, last sign-in and repository roles, as a page and a CSV, and a record of each review (audit log, `codeveira_access_review_last_timestamp_seconds`, alert CodeveiraAccessReviewOverdue).
 - The Veira Seal sweep checks commit messages too, and says which commit holds the secret.
 - Metrics `codeveira_secret_findings_open{severity}` and `codeveira_veiraseal_leakcheck_ok`, with alerts CodeveiraSealSecretInReview and CodeveiraSealLeakCheckFailing.
