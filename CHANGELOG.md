@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- The default ADMIN_PASSWORD for db:seed is now `change-me-before-first-run`, and the demo accounts use `demo-pass-2026`. The old `changeme123` and `password123` don't pass the new password check. Change ADMIN_PASSWORD in an .env copied from an older .env.example before the first db:seed. An existing admin isn't touched.
 - Settings → Users → Signing out idle sessions: a browser session ends after the set minutes without a request (15 to 1440; 0 keeps Devise's 4 hours). Audited as settings.idle_logout_updated.
 - A session from a VeiraHub login now also ends after the hub's idle time (session.idle_minutes in its pushed configuration), not only after its maximum length.
 - New passwords need 12 characters (was 8), as in VeiraForge, Veira Seal and VeiraHub. One that's too easy to guess is refused: common ones, simple patterns, or your username, name or email with digits around it (NIST SP 800-63B). Checked locally. Existing passwords keep working.
