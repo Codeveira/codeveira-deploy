@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Backup & Restore writes each dump as `.partial` and renames it once whole: one cut off by a full disk or a restarted worker is no longer listed, offered for restore, or counted by the rotation (which could drop a good backup for it).
 - `backup.sh` writes each dump as `.partial` and renames it once whole, so one cut off by a full disk or a killed script never looks like a backup; leftover `.partial` files go with the next run.
 - `upgrade.sh` refuses to start with under 2 GB free where the backup goes or where Docker keeps images and volumes (a disk filled halfway leaves Postgres unable to write); `SKIP_DISK_CHECK=1` overrides.
 - `/metrics` gets `codeveira_database_size_bytes` and `codeveira_database_table_size_bytes{table}` (the 8 largest).
