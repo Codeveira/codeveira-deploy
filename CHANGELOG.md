@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Needs attention (kind backup) points out the uploads' (`/app/storage`) or database backups' (`/backups`) file system running out of space: under 2 GB or a twentieth of the disk.
 - A new Slack/Teams URL, SMS gateway, task tracker token or address, or GitLab token clears that channel's old failure from Needs attention right away, instead of at its next message.
 - A GitLab repository whose polling for new pushes fails (an expired token, say) is listed in Settings → Needs attention until a poll succeeds.
 - Settings → Needs attention lists a git platform whose latest push or pull request event failed to process (e.g. the platform token can't read the repository any more), until one goes through; Webhook Deliveries retries it.
