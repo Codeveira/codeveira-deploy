@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Needs attention (kind `jobs`) lists background jobs Sidekiq gave up on in the last 7 days, with the latest one's job and error, e.g. an email the mail server refused.
 - Admins see how many things Needs attention lists next to Settings on every page (worked out at most once a minute).
 - Needs attention: no Sidekiq worker running, or background jobs waiting over 30 minutes (kind `jobs`).
 - The sign-in settings reported to VeiraHub carry what Settings → Needs attention lists, by kind; VeiraHub v0.59+ shows it.
