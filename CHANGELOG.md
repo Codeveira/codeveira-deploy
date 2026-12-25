@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Admins see how many things Needs attention lists next to Settings on every page (worked out at most once a minute).
 - Needs attention: no Sidekiq worker running, or background jobs waiting over 30 minutes (kind `jobs`).
 - The sign-in settings reported to VeiraHub carry what Settings → Needs attention lists, by kind; VeiraHub v0.59+ shows it.
 - Needs attention: the last database backup failing (kind `backup`, also in the CodeveiraNeedsAttention alert).
