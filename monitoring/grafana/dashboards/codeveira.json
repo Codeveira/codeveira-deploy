@@ -1082,7 +1082,7 @@
           "color": {
             "mode": "thresholds"
           },
-          "noValue": "none sent yet",
+          "noValue": "0",
           "thresholds": {
             "mode": "absolute",
             "steps": [
