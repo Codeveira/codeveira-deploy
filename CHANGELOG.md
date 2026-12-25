@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- The audit log is a hash chain: each new event is numbered and hashed with the one before it, so changing or removing one shows. A daily job checks it (Settings → Audit Log → Check now any time); one that doesn't check out is in Needs attention (new kind `audit`), with metrics `codeveira_audit_check_ok` and `codeveira_audit_check_timestamp_seconds`. Events from before aren't in the chain.
 - Settings → Needs attention (kind backup) points out the uploads' (`/app/storage`) or database backups' (`/backups`) file system running out of space: under 2 GB or a twentieth of the disk.
 - A new Slack/Teams URL, SMS gateway, task tracker token or address, or GitLab token clears that channel's old failure from Needs attention right away, instead of at its next message.
 - A GitLab repository whose polling for new pushes fails (an expired token, say) is listed in Settings → Needs attention until a poll succeeds.
