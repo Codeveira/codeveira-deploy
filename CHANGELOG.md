@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Settings → Secret Scanning shows when Veira Seal was last asked, and why the last lookup failed if it did.
 - A Secret Scanning Bot comment about a current Veira Seal secret links to that secret's history in Seal's web UI.
 - Repository setting "Block on leaked secrets": approval waits while a Secret Scanning Bot comment is unresolved (a current Veira Seal secret only, or any finding).
 - Secret Scanning Bot comments are marked warning, or error for a current Veira Seal secret, so the review page's severity filter shows them.
