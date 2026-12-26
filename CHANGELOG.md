@@ -10,6 +10,9 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- Slack/Teams webhook URLs are masked in Settings → Notifications (host and last four characters); a blank field keeps the saved one, a box removes it.
+- Security notices also go to the Slack/Teams channels, on every plan; the URLs can be saved without a Standard licence, while review and symbol notifications still need it.
+- SSO/LDAP accounts with a second factor confirm it again (if not given in the last 10 minutes) before making or replacing an API token or removing their last security key.
 - VeiraHub: when the hub replaces its configuration signing key, Codeveira pins the new one from the hub's handover (signed by the key pinned at connecting) at its next sync, without connecting again. Audited as `veirahub.signing_key_replaced`.
 - Audit log anchor: after each daily check of the hash chain that passes, an `audit.anchor` event with the chain's newest event (`seq`, `chain_hash`) is recorded and sent to the audit webhook like every event, so the receiver holds the chain's head even on a quiet day. Settings → Audit Log shows the latest.
 - Settings → Needs attention: put an item off for 7 days, so an accepted one doesn't hide new ones; it comes back after the week, at once if its text changes, or when shown again. Audited as `settings.attention_snoozed` / `settings.attention_unsnoozed`.
