@@ -6,6 +6,7 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- AI reviewers: Gemini bots failed on every review, as Google shut down Gemini 2.0 Flash (the default) on 2026-06-01 and 1.5 before it; `o1-mini` is shut down too, and `gpt-4o`/`gpt-4o-mini` go on 2027-01-14. The model lists now offer Gemini 3.8 Flash / 3.6 Flash / 3.5 Flash-Lite and GPT-6 Luna / GPT-5.6 Terra, a bot saved with a shut-down model uses the provider's named replacement (from the shutdown date) and its edit page says so, and OpenAI's API is sent `max_completion_tokens`, which its newer models need in place of `max_tokens`.
 - Bitbucket Server / Data Center: the same, for its compare diff ("changes in `from` not in `to`": `from` is now the newer commit).
 - Bitbucket Cloud: the diff between two commits (a pull request's new pushes, a review's combined diff) was shown inverted, added lines as removed: Bitbucket reads a range the other way round from git. The newer commit now goes first.
 - Task trackers (Jira, YouTrack, Bugzilla, Mantis): moving a ticket, commenting on it and the merge gate's status check now take only a plain ticket key, as the review page's ticket preview already did, so a key matched by a custom pattern can't point the request at another tracker API path. A leading `#` is dropped, so a `#123` pattern works for numeric trackers.
