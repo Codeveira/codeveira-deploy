@@ -10,6 +10,7 @@ All notable changes to Codeveira are documented here.
 
 ### Added
 
+- A password set with the "Forgot your password?" link is audited (`user.password_reset_by_link`) and its owner gets a security notice (email, global webhook, Slack/Teams).
 - Slack/Teams webhook URLs are masked in Settings → Notifications (host and last four characters); a blank field keeps the saved one, a box removes it.
 - Security notices also go to the Slack/Teams channels, on every plan; the URLs can be saved without a Standard licence, while review and symbol notifications still need it.
 - SSO/LDAP accounts with a second factor confirm it again (if not given in the last 10 minutes) before making or replacing an API token or removing their last security key.
