@@ -6,6 +6,7 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- Bitbucket Server / Data Center: the same, for its compare diff ("changes in `from` not in `to`": `from` is now the newer commit).
 - Bitbucket Cloud: the diff between two commits (a pull request's new pushes, a review's combined diff) was shown inverted, added lines as removed: Bitbucket reads a range the other way round from git. The newer commit now goes first.
 - Task trackers (Jira, YouTrack, Bugzilla, Mantis): moving a ticket, commenting on it and the merge gate's status check now take only a plain ticket key, as the review page's ticket preview already did, so a key matched by a custom pattern can't point the request at another tracker API path. A leading `#` is dropped, so a `#123` pattern works for numeric trackers.
 - Links in Slack/Teams/SMS notices, the daily digest, symbol-change notices, outgoing webhooks, the attention API and the webhook setup hints are built like the other emails: `https://` is added when `APP_HOST` is a bare host name, so they open instead of showing as plain text. A symbol-change link also escapes the branch and file path (a `release/2` default branch or a space in a file name broke it).
