@@ -6,6 +6,7 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- GitLab: a repository on its own GitLab instance (not the one in `GITLAB_URL`) had its file tree, file reads, branch and merge request calls and pushed-commit diffs sent to `GITLAB_URL`, with its token. Every GitLab call now goes to the repository's own instance, with `GITLAB_URL` only as the fallback for a repository that has none.
 - Bitbucket Cloud and Bitbucket Server: an AI fix is refused for a file whose name has a quote or a line break, which could otherwise end the upload's multipart header and add fields of its own.
 - Azure DevOps and Gerrit: commit SHAs and blob ids are URL-encoded in API paths and queries, so a value from a webhook can't point the request at another API path or add parameters.
 - The personal API token (profile → API Token, service accounts, metrics) is now stored only as a SHA-256 digest, like REST API tokens, instead of reversibly encrypted. Existing tokens keep working after the upgrade migration, but none can be shown again. A newly generated token is shown once. If the server starts with other `ACTIVE_RECORD_ENCRYPTION_*` keys than the data was written with, the migration stops instead of breaking every token.
