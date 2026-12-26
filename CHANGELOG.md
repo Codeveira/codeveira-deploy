@@ -6,6 +6,7 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- Task trackers (Jira, YouTrack, Bugzilla, Mantis): moving a ticket, commenting on it and the merge gate's status check now take only a plain ticket key, as the review page's ticket preview already did, so a key matched by a custom pattern can't point the request at another tracker API path. A leading `#` is dropped, so a `#123` pattern works for numeric trackers.
 - Links in Slack/Teams/SMS notices, the daily digest, symbol-change notices, outgoing webhooks, the attention API and the webhook setup hints are built like the other emails: `https://` is added when `APP_HOST` is a bare host name, so they open instead of showing as plain text. A symbol-change link also escapes the branch and file path (a `release/2` default branch or a space in a file name broke it).
 - GitLab: a repository on its own GitLab instance (not the one in `GITLAB_URL`) had its file tree, file reads, branch and merge request calls and pushed-commit diffs sent to `GITLAB_URL`, with its token. Every GitLab call now goes to the repository's own instance, with `GITLAB_URL` only as the fallback for a repository that has none.
 - Bitbucket Cloud and Bitbucket Server: an AI fix is refused for a file whose name has a quote or a line break, which could otherwise end the upload's multipart header and add fields of its own.
