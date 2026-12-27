@@ -1,0 +1,29 @@
+{{- if and .Values.enabled .Values.networkPolicy.enabled }}
+# Only Codeveira's app and Sidekiq pods (and what networkPolicy.extraFrom
+# adds) may connect to Postgres: not the analyzer, lint or LSP pods, which
+# handle repositories' untrusted content, nor other workloads in the
+# cluster. kubectl exec/port-forward (backups, psql) aren't affected.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "codeveira-common.fullname" . }}
+  labels:
+    {{- include "codeveira-common.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "codeveira-common.selectorLabels" . | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions:
+              - {key: app.kubernetes.io/instance, operator: In, values: [{{ .Release.Name | quote }}]}
+              - {key: app.kubernetes.io/name, operator: In, values: [codeveira-app, codeveira-sidekiq]}
+        {{- with .Values.networkPolicy.extraFrom }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      ports:
+        - port: 5432
+          protocol: TCP
+{{- end }}

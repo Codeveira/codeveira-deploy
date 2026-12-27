@@ -42,3 +42,11 @@ resources:
 nodeSelector: {}
 tolerations: []
 affinity: {}
+
+# A NetworkPolicy letting only Codeveira's own pods connect (see
+# templates/networkpolicy.yaml). It needs a CNI that enforces policies
+# (Calico, Cilium, ...); others ignore it. extraFrom: more `from` entries
+# (podSelector/namespaceSelector/ipBlock), e.g. a metrics exporter.
+networkPolicy:
+  enabled: true
+  extraFrom: []

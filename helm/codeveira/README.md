@@ -168,6 +168,16 @@ Not installed by this chart -- must already exist on the target cluster:
   [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack)
   with its stock defaults (matches this chart's own
   `grafana.datasourceUid: prometheus` default).
+- For the NetworkPolicies to do anything: a CNI that enforces them
+  (Calico, Cilium, ...). `codeveira-postgresql` and `codeveira-redis`
+  (and `codeveira-redis-sentinel`) take connections only from the
+  release's `codeveira-app` and `codeveira-sidekiq` pods (and each
+  other), not from the analyzer, lint or LSP pods that handle
+  repositories' untrusted content, nor from the rest of the cluster:
+  whoever reaches Redis can queue Sidekiq jobs. Something else that has to
+  connect (a metrics exporter, an external backup job) goes in
+  `<chart>.networkPolicy.extraFrom`; `networkPolicy.enabled: false` turns
+  one off. `kubectl exec`/`port-forward` aren't affected.
 
 ## Install
 
