@@ -35,7 +35,9 @@ services:
       - ./monitoring/prometheus_token:/etc/prometheus/token:ro
       - prometheus_data:/prometheus
     ports:
-      - "9090:9090"
+      # Prometheus has no login: on this host only unless MONITORING_BIND
+      # says otherwise (reach it over an SSH tunnel or a proxy with auth).
+      - "${MONITORING_BIND:-127.0.0.1}:9090:9090"
     restart: unless-stopped
 
   grafana:
@@ -48,7 +50,7 @@ services:
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana_data:/var/lib/grafana
     ports:
-      - "3001:3000"
+      - "${MONITORING_BIND:-127.0.0.1}:3001:3000"
     depends_on:
       - prometheus
       - loki
