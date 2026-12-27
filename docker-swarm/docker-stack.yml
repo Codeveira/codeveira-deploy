@@ -183,6 +183,10 @@ services:
 
   lint-runner:
     image: ghcr.io/codeveira/codeveira-lint-runner:${IMAGE_TAG:-latest}
+    # Analysis can run code from the repository it reads; the image's user
+    # is non-root and needs no capabilities.
+    cap_drop:
+      - ALL
     environment:
       LINT_RUNNER_PORT: 8091
       MAX_FILE_SIZE_BYTES: "2000000"
@@ -204,6 +208,10 @@ services:
   # network semantic_analysis_net, which is cluster-wide by design).
   semantic-analysis:
     image: ghcr.io/codeveira/codeveira-semantic-analysis:${IMAGE_TAG:-latest}
+    # Analysis can run code from the repository it reads; the image's user
+    # is non-root and needs no capabilities.
+    cap_drop:
+      - ALL
     volumes:
       - semantic_analysis_go_mod:/home/analyzer/go/pkg/mod
     environment:
@@ -239,6 +247,10 @@ services:
 
   semantic-analysis-ts:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-ts:${IMAGE_TAG:-latest}
+    # Analysis can run code from the repository it reads; the image's user
+    # is non-root and needs no capabilities.
+    cap_drop:
+      - ALL
     volumes:
       - semantic_analysis_ts_npm:/home/analyzer/.npm
     environment:
@@ -274,6 +286,10 @@ services:
 
   semantic-analysis-py:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-py:${IMAGE_TAG:-latest}
+    # Analysis can run code from the repository it reads; the image's user
+    # is non-root and needs no capabilities.
+    cap_drop:
+      - ALL
     volumes:
       - semantic_analysis_py_pip:/home/analyzer/.cache/pip
     environment:
@@ -309,6 +325,10 @@ services:
 
   semantic-analysis-java:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-java:${IMAGE_TAG:-latest}
+    # Analysis can run code from the repository it reads; the image's user
+    # is non-root and needs no capabilities.
+    cap_drop:
+      - ALL
     volumes:
       - semantic_analysis_java_m2:/home/analyzer/.m2/repository
     environment:
@@ -344,6 +364,10 @@ services:
 
   semantic-analysis-kt:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-kt:${IMAGE_TAG:-latest}
+    # Analysis can run code from the repository it reads; the image's user
+    # is non-root and needs no capabilities.
+    cap_drop:
+      - ALL
     volumes:
       - semantic_analysis_kt_m2:/home/analyzer/.m2/repository
     environment:
@@ -379,6 +403,10 @@ services:
 
   semantic-analysis-php:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-php:${IMAGE_TAG:-latest}
+    # Analysis can run code from the repository it reads; the image's user
+    # is non-root and needs no capabilities.
+    cap_drop:
+      - ALL
     volumes:
       - semantic_analysis_php_composer:/home/analyzer/.cache/composer
     environment:
@@ -427,6 +455,10 @@ services:
 
   semantic-analysis-csharp:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-csharp:${IMAGE_TAG:-latest}
+    # Analysis can run code from the repository it reads; the image's user
+    # is non-root and needs no capabilities.
+    cap_drop:
+      - ALL
     volumes:
       - semantic_analysis_csharp_nuget:/home/analyzer/.nuget/packages
     environment:
@@ -462,6 +494,10 @@ services:
 
   semantic-analysis-ruby:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-ruby:${IMAGE_TAG:-latest}
+    # Analysis can run code from the repository it reads; the image's user
+    # is non-root and needs no capabilities.
+    cap_drop:
+      - ALL
     volumes:
       - semantic_analysis_ruby_bundle:/home/analyzer/.cache/bundle
     environment:
