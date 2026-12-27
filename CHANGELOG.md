@@ -195,6 +195,8 @@ All notable changes to Codeveira are documented here.
 
 **Security:** credentials in a diff (the secret scanner's token formats, private keys, high-entropy password assignments) are replaced by a marker before the diff goes to an AI bot or an embedding provider; the bot still sees that a secret is hardcoded there.
 
+Secret scanning knows more formats: GitLab, npm and PyPI tokens, Anthropic and OpenAI API keys, Slack webhook URLs, and VeiraForge/VeiraHub/Veira Seal tokens.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
