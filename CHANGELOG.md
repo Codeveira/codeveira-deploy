@@ -211,6 +211,8 @@ The Neovim plugin reads the API token from `CODEVEIRA_TOKEN` when `setup()` isn'
 
 Security: Slack, Teams and other webhook URLs saved in Settings no longer show in the request log's parameters: such a URL is itself the credential to post to the channel. Log files written before this update may hold them; rotate a webhook URL if those logs were shared.
 
+VS Code: Check Connection warns when `codeveira.url` is plain http to another machine, since every request carries the API token.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
