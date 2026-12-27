@@ -219,6 +219,8 @@ Security: replying to a notification email (reply-by-email) now takes the same a
 
 Fixed: approving or rejecting a review whose author's account has since been deleted no longer leaves a failing mail job retrying in the background; there is simply no one to email.
 
+Fixed: a reply-by-email sent with Reply All, where the reply address isn't the first in To: or is only in Cc:, was bounced as having no token. The same goes for a patch mailed with the repository's patch address in Cc: (`git send-email --cc`). Every recipient is looked at now.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
