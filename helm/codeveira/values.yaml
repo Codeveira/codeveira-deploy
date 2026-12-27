@@ -8,6 +8,7 @@
 global:
   appHost: ""            # e.g. codeveira.example.com -- required
   forceSsl: true          # ingress terminates TLS; Rails still redirects http->https
+  updateCheck: ""         # "off": no daily ghcr.io version check (an air-gapped cluster)
 
   database:
     name: codereview

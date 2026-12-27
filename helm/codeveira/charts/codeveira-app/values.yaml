@@ -85,6 +85,11 @@ rails:
 
 appHost: ""
 forceSsl: true
+# "off": no daily (or after-deploy) check of ghcr.io for a newer version.
+updateCheck: ""
+# Extra proxies (IPs/CIDRs, comma-separated) whose X-Forwarded-For to trust,
+# beyond the private ranges Rails already trusts.
+trustedProxies: ""
 
 admin:
   email: admin@example.com
@@ -129,6 +134,8 @@ integrations:
   # The directory's CA bundle, a path inside the pod (mount it), to verify
   # the LDAP certificate's issuer, not just its hostname.
   ldapCaCertPath: ""
+  # "false": accept any LDAP certificate (a test directory only).
+  ldapTlsVerify: ""
   ldapBase: ""
   ldapBindDn: ""
   ldapPassword: ""

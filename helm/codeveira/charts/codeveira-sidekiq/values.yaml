@@ -51,6 +51,8 @@ rails:
   encryptionKeyDerivationSalt: ""
 
 appHost: ""
+# "off": no daily check of ghcr.io for a newer version (the job runs here).
+updateCheck: ""
 
 integrations:
   gitlabUrl: ""

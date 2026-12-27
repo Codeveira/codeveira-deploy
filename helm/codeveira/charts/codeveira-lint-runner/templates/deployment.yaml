@@ -17,10 +17,19 @@ spec:
       labels:
         {{- include "codeveira-common.selectorLabels" . | nindent 8 }}
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: lint-runner
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          # Analysis can run code from the repository it reads: no way to
+          # more privilege than the image's non-root user.
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: LINT_RUNNER_PORT
               value: "8091"
