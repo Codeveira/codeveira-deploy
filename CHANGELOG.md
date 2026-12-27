@@ -197,6 +197,8 @@ All notable changes to Codeveira are documented here.
 
 Secret scanning knows more formats: GitLab, npm and PyPI tokens, Anthropic and OpenAI API keys, Slack webhook URLs, and VeiraForge/VeiraHub/Veira Seal tokens.
 
+New API tokens (personal, service account, the legacy one) start with `cvt_`, so secret scanning can recognise one pasted into code or a log; tokens made before keep working.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
