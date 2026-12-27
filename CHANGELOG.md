@@ -137,6 +137,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- PR mode and Gerrit: a webhook delivered late or again (a pull request's opened/reopened, Gerrit's patch set 1 or change-restored) arriving after the merge turned the merged review back into an open, unmerged one. Merged reviews now stay merged; a closed, unmerged one still reopens.
 - Mantis and Bugzilla: "Test connection" asks the API who the token belongs to (Mantis `/api/rest/users/me`, Bugzilla 5.1+ `/rest/whoami`) instead of fetching issue/bug #1, which failed for a good token when #1 was private. Older versions without that endpoint still fall back to #1.
 - Security: every page now runs only scripts from Codeveira itself or carrying the session's nonce. The Content Security Policy no longer has `'unsafe-inline'` for scripts, so markup slipped into a page can't run JavaScript. About 240 `onclick="..."`-style handlers became `data-on-click` attributes served by one script (app/javascript/inline_actions.js). Confirmation buttons use `data-confirm-click`. A test fails if a view gains an inline handler or a `<script>` without the nonce.
 - Security: the Ctrl+K file finder put file paths into an `onclick` with `encodeURI`, which leaves `'` alone. A file in a repository named with a quote could run JavaScript in the finder.
