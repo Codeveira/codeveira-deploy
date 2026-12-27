@@ -221,6 +221,8 @@ Fixed: approving or rejecting a review whose author's account has since been del
 
 Fixed: a reply-by-email sent with Reply All, where the reply address isn't the first in To: or is only in Cc:, was bounced as having no token. The same goes for a patch mailed with the repository's patch address in Cc: (`git send-email --cc`). Every recipient is looked at now.
 
+Fixed: an out-of-office reply to a notification was posted on the review as a comment from that person, and every participant was told about it. Automatic replies and delivery reports sent to a reply address (`Auto-Submitted`, `X-Autoreply`, `Precedence: auto_reply/bulk/junk`, `multipart/report`) are now dropped. Notification mails also carry `Auto-Submitted: auto-generated` and `X-Auto-Response-Suppress: OOF, AutoReply`, so most mail servers don't send such replies at all.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
