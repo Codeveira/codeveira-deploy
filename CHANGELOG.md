@@ -227,6 +227,8 @@ Security: `GET /webhooks/ci/review` (VeiraForge's `requires_review:`) answered "
 
 Security: a CI result (`/webhooks/ci`, `/webhooks/ci/coverage`, `/webhooks/ci/sast`) went to whichever review a lookup by commit found first, in any repository. With the same commit pushed to another repository earlier, a failed run or SAST findings landed on that review, and the CI and SAST merge gates of the one it was for had nothing to block on. Results now go to every review holding the commit, or, when the CI sends `repository`, only to that repository's (VeiraForge does from its next version).
 
+Fixed: adding commits to an approved or rejected review (Add commits, or a new version of an emailed patch) reset each reviewer's decision but left the review approved, so a CI asking whether the new commit was approved (VeiraForge's `requires_review:`) was told yes. The review is open again now.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
