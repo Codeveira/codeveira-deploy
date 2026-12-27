@@ -132,6 +132,14 @@ services:
       LINT_RUNNER_TOKEN: ${LINT_RUNNER_TOKEN:-}
     mem_limit: ${LINT_RUNNER_MEM_LIMIT:-768m}
     cpus: ${LINT_RUNNER_CPUS:-1.0}
+    # Analysis can run code from the repository it looks at (a Gemfile is
+    # Ruby, MSBuild targets run on restore): no way to more privilege than
+    # the image's non-root user, and a bounded process count.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
     restart: unless-stopped
 
   # Enterprise-only, opt-in per repository (Repository#semantic_analysis_enabled).
@@ -155,6 +163,14 @@ services:
       - semantic-analysis-proxy
     mem_limit: ${SEMANTIC_ANALYSIS_MEM_LIMIT:-1536m}
     cpus: ${SEMANTIC_ANALYSIS_CPUS:-1.5}
+    # Analysis can run code from the repository it looks at (a Gemfile is
+    # Ruby, MSBuild targets run on restore): no way to more privilege than
+    # the image's non-root user, and a bounded process count.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
     restart: unless-stopped
 
   # Egress allow list for `semantic-analysis`'s sandboxed `go mod download`
@@ -189,6 +205,14 @@ services:
       - semantic-analysis-ts-proxy
     mem_limit: ${SEMANTIC_ANALYSIS_TS_MEM_LIMIT:-1536m}
     cpus: ${SEMANTIC_ANALYSIS_TS_CPUS:-1.5}
+    # Analysis can run code from the repository it looks at (a Gemfile is
+    # Ruby, MSBuild targets run on restore): no way to more privilege than
+    # the image's non-root user, and a bounded process count.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
     restart: unless-stopped
 
   # Egress allow list for `semantic-analysis-ts`'s sandboxed `npm ci` step:
@@ -227,6 +251,14 @@ services:
       - semantic-analysis-py-proxy
     mem_limit: ${SEMANTIC_ANALYSIS_PY_MEM_LIMIT:-1536m}
     cpus: ${SEMANTIC_ANALYSIS_PY_CPUS:-1.5}
+    # Analysis can run code from the repository it looks at (a Gemfile is
+    # Ruby, MSBuild targets run on restore): no way to more privilege than
+    # the image's non-root user, and a bounded process count.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
     restart: unless-stopped
 
   # Egress allow list for `semantic-analysis-py`'s sandboxed `pip install`
@@ -265,6 +297,14 @@ services:
       - semantic-analysis-java-proxy
     mem_limit: ${SEMANTIC_ANALYSIS_JAVA_MEM_LIMIT:-1536m}
     cpus: ${SEMANTIC_ANALYSIS_JAVA_CPUS:-1.5}
+    # Analysis can run code from the repository it looks at (a Gemfile is
+    # Ruby, MSBuild targets run on restore): no way to more privilege than
+    # the image's non-root user, and a bounded process count.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
     restart: unless-stopped
 
   # Egress allow list for `semantic-analysis-java`'s sandboxed
@@ -303,6 +343,14 @@ services:
       - semantic-analysis-kt-proxy
     mem_limit: ${SEMANTIC_ANALYSIS_KT_MEM_LIMIT:-1536m}
     cpus: ${SEMANTIC_ANALYSIS_KT_CPUS:-1.5}
+    # Analysis can run code from the repository it looks at (a Gemfile is
+    # Ruby, MSBuild targets run on restore): no way to more privilege than
+    # the image's non-root user, and a bounded process count.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
     restart: unless-stopped
 
   # Egress allow list for `semantic-analysis-kt`'s sandboxed Maven
@@ -340,6 +388,14 @@ services:
       - semantic-analysis-php-proxy
     mem_limit: ${SEMANTIC_ANALYSIS_PHP_MEM_LIMIT:-1024m}
     cpus: ${SEMANTIC_ANALYSIS_PHP_CPUS:-1.0}
+    # Analysis can run code from the repository it looks at (a Gemfile is
+    # Ruby, MSBuild targets run on restore): no way to more privilege than
+    # the image's non-root user, and a bounded process count.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
     restart: unless-stopped
 
   # Egress allow list for `semantic-analysis-php`'s sandboxed Composer
@@ -379,6 +435,14 @@ services:
       - semantic-analysis-csharp-proxy
     mem_limit: ${SEMANTIC_ANALYSIS_CSHARP_MEM_LIMIT:-1536m}
     cpus: ${SEMANTIC_ANALYSIS_CSHARP_CPUS:-1.5}
+    # Analysis can run code from the repository it looks at (a Gemfile is
+    # Ruby, MSBuild targets run on restore): no way to more privilege than
+    # the image's non-root user, and a bounded process count.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
     restart: unless-stopped
 
   # Egress allow list for `semantic-analysis-csharp`'s sandboxed
@@ -416,6 +480,14 @@ services:
       - semantic-analysis-ruby-proxy
     mem_limit: ${SEMANTIC_ANALYSIS_RUBY_MEM_LIMIT:-1536m}
     cpus: ${SEMANTIC_ANALYSIS_RUBY_CPUS:-1.5}
+    # Analysis can run code from the repository it looks at (a Gemfile is
+    # Ruby, MSBuild targets run on restore): no way to more privilege than
+    # the image's non-root user, and a bounded process count.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
     restart: unless-stopped
 
   # Egress allow list for `semantic-analysis-ruby`'s `bundle install`:
