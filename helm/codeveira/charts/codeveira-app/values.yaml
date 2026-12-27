@@ -145,3 +145,11 @@ integrations:
   smtpUser: ""
   smtpPassword: ""
   smtpFrom: ""
+  # Optional, for company mail servers: smtpTls starttls (default), ssl
+  # (port 465) or none; smtpAuthentication plain (default), login, cram_md5
+  # or none; smtpVerifyTls "false" for a certificate from your own CA;
+  # smtpDomain the name it greets the server with.
+  smtpTls: ""
+  smtpAuthentication: ""
+  smtpVerifyTls: ""
+  smtpDomain: ""
