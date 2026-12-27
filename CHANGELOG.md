@@ -209,6 +209,8 @@ Security: a comment's HTML may no longer carry a `class` attribute: with the app
 
 The Neovim plugin reads the API token from `CODEVEIRA_TOKEN` when `setup()` isn't given one, so it can stay out of `init.lua` and dotfiles repositories.
 
+Security: Slack, Teams and other webhook URLs saved in Settings no longer show in the request log's parameters: such a URL is itself the credential to post to the channel. Log files written before this update may hold them; rotate a webhook URL if those logs were shared.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
