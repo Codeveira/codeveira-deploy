@@ -223,6 +223,8 @@ Fixed: a reply-by-email sent with Reply All, where the reply address isn't the f
 
 Fixed: an out-of-office reply to a notification was posted on the review as a comment from that person, and every participant was told about it. Automatic replies and delivery reports sent to a reply address (`Auto-Submitted`, `X-Autoreply`, `Precedence: auto_reply/bulk/junk`, `multipart/report`) are now dropped. Notification mails also carry `Auto-Submitted: auto-generated` and `X-Auto-Response-Suppress: OOF, AutoReply`, so most mail servers don't send such replies at all.
 
+Security: `GET /webhooks/ci/review` (VeiraForge's `requires_review:`) answered "approved" when any review anywhere held the commit, so pushing the same commit to another repository and getting it approved there let it deploy. It now takes `repository` (the path on the platform, or a clone address), and then only that repository's reviews count. VeiraForge sends it from its next version; until then the old answer is given.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
