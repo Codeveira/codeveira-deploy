@@ -191,6 +191,8 @@ All notable changes to Codeveira are documented here.
 - **Gerrit's default branch** is now the one Gerrit names as the project's HEAD. Before, any branch with "main" or "master" in its name ("maintenance", "mainline") could be marked as the default in the branch list.
 - A password sign-in to an account with two-factor authentication wasn't recorded in the audit log (`user.login`), because the code page came up before the sign-in finished. It is now, and the new-browser email works for those accounts too, saying the second factor is still needed.
 
+**Security:** once the authenticator app is on, the 2FA setup page no longer shows its secret again, and posting a code there no longer makes new recovery codes: a signed-in session alone (perhaps a stolen one) could copy the second factor. Moving to a new phone is disable (it takes a code), then set up again.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
