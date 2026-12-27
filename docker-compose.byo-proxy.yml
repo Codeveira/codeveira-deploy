@@ -24,3 +24,8 @@ services:
   lsp:
     ports:
       - "${LSP_PORT:-7777}:7777"
+    environment:
+      # Reached directly now, not through the bundled nginx: no PROXY
+      # protocol line comes first. Set it back to "1" if your own proxy
+      # sends one (nginx: `proxy_protocol on;` in its stream block).
+      LSP_PROXY_PROTOCOL: "0"

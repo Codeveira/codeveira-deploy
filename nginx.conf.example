@@ -83,6 +83,11 @@ server {
 #         proxy_pass 127.0.0.1:7777;
 #         proxy_timeout 3600s;   # keep long-lived editor connections alive
 #         proxy_connect_timeout 5s;
+#         # Without this the lsp service sees this nginx as every client: its
+#         # Access Control allowlist and per-address limits can't tell people
+#         # apart. Turn on together with LSP_PROXY_PROTOCOL: "1" on the lsp
+#         # service (docker-compose.byo-proxy.yml sets it to "0").
+#         # proxy_protocol on;
 #     }
 # }
 #

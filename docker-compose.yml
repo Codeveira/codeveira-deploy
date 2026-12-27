@@ -644,6 +644,8 @@ services:
     environment:
       CODEVEIRA_URL: http://app:3000
       LSP_PORT: 7777
+      # The bundled nginx names the client in a PROXY protocol line.
+      LSP_PROXY_PROTOCOL: "1"
       LSP_PROXY_SHARED_SECRET: ${LSP_PROXY_SHARED_SECRET:-}
     depends_on:
       - app
