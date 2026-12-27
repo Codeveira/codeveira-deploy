@@ -46,6 +46,15 @@ persistence:
   size: 5Gi
   storageClassName: ""
 
+# A NetworkPolicy per language lets the analyzer pod reach only its own
+# egress proxy and DNS (templates/networkpolicy.yaml says why). It takes
+# effect only with a CNI that enforces NetworkPolicy. dnsPodLabels picks
+# the cluster DNS pods (k8s-app: kube-dns on kubeadm, EKS, GKE, AKS, k3s).
+networkPolicy:
+  enabled: true
+  dnsPodLabels:
+    k8s-app: kube-dns
+
 # Shared by every language's proxy pod -- tinyproxy is lightweight
 # regardless of which language it's fronting. docker-compose sets no
 # mem_limit/cpus on these containers at all (unlimited); this chart adds a

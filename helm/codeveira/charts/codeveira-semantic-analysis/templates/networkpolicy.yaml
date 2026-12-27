@@ -1,0 +1,48 @@
+{{- if and .Values.enabled .Values.networkPolicy.enabled }}
+{{- $root := . -}}
+{{- range $name, $lang := .Values.languages }}
+{{- if $lang.enabled }}
+---
+# Analysis can run code from the repository it reads (Ruby, C#, PHP):
+# that code may reach only this language's egress-allowlist proxy and
+# DNS -- not Redis (no password in this chart: a queued Sidekiq job is
+# code run with the app's secrets), PostgreSQL, the app or a cloud
+# metadata endpoint. docker-compose gets the same from an `internal:`
+# network. Needs a CNI that enforces NetworkPolicy (Calico, Cilium, ...);
+# replies to the app's requests are allowed as part of those connections.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "codeveira-common.fullname" $root }}-{{ $name }}
+  labels:
+    {{- include "codeveira-common.labels" $root | nindent 4 }}
+    app.kubernetes.io/component: semantic-analysis-{{ $name }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "codeveira-common.selectorLabels" $root | nindent 6 }}
+      app.kubernetes.io/component: semantic-analysis-{{ $name }}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "codeveira-common.selectorLabels" $root | nindent 14 }}
+              app.kubernetes.io/component: semantic-analysis-{{ $name }}-proxy
+      ports:
+        - protocol: TCP
+          port: 8888
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              {{- toYaml $root.Values.networkPolicy.dnsPodLabels | nindent 14 }}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+{{- end }}
+{{- end }}
+{{- end }}
