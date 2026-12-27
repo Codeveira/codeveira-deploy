@@ -205,6 +205,8 @@ Security: a repository's instance URL with a password or token in it (`https://u
 
 Security: a request body over 32 MB is refused (413) before Rails parses it; only a backup upload may still be up to 512 MB. nginx lets 512 MB through for backups, so an unauthenticated webhook that size used to be parsed whole into memory.
 
+Security: a comment's HTML may no longer carry a `class` attribute: with the app's own Tailwind classes a comment could lay an element over the whole page (a fake "session expired" form). Task lists keep their checkboxes.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
