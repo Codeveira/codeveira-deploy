@@ -137,6 +137,7 @@ All notable changes to Codeveira are documented here.
 
 ### Fixed
 
+- Mantis: "Test connection" asks the API who the token belongs to (`/api/rest/users/me`) instead of fetching issue #1, which failed for a good token when issue #1 was private or deleted.
 - Security: every page now runs only scripts from Codeveira itself or carrying the session's nonce. The Content Security Policy no longer has `'unsafe-inline'` for scripts, so markup slipped into a page can't run JavaScript. About 240 `onclick="..."`-style handlers became `data-on-click` attributes served by one script (app/javascript/inline_actions.js). Confirmation buttons use `data-confirm-click`. A test fails if a view gains an inline handler or a `<script>` without the nonce.
 - Security: the Ctrl+K file finder put file paths into an `onclick` with `encodeURI`, which leaves `'` alone. A file in a repository named with a quote could run JavaScript in the finder.
 - Pages under the strict script policy (sign-in, password reset, 2FA) turn off Turbo. A Turbo link between two of them, such as "Back to sign in", inserted the next page's scripts with a nonce the current policy didn't allow, so the theme script there didn't run.
