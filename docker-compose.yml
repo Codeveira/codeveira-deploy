@@ -658,6 +658,9 @@ services:
   # "Domain & HTTPS" section below.
   nginx:
     image: ghcr.io/codeveira/codeveira-nginx:${IMAGE_TAG:-latest}
+    environment:
+      # The proxies in front whose X-Forwarded-For is believed (as for app).
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
     security_opt:
       - no-new-privileges:true
     pull_policy: always

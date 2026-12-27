@@ -645,6 +645,9 @@ services:
   # to the same primary node as them (see the top-of-file note).
   nginx:
     image: ghcr.io/codeveira/codeveira-nginx:${IMAGE_TAG:-latest}
+    environment:
+      # The proxies in front whose X-Forwarded-For is believed (as for app).
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
     ports:
       - "80:80"
       - "443:443"
