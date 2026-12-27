@@ -32,6 +32,8 @@ services:
   # to republish this port.
   app:
     image: ghcr.io/codeveira/codeveira:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     environment:
       RAILS_ENV: production
@@ -114,6 +116,8 @@ services:
 
   indexer:
     image: ghcr.io/codeveira/codeveira-indexer:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     environment:
       INDEXER_PORT: 8090
@@ -180,6 +184,8 @@ services:
   # has no other route out) can reach it.
   semantic-analysis-proxy:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-proxy:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     networks:
       - default
@@ -222,6 +228,8 @@ services:
   # the other language's registry too.
   semantic-analysis-ts-proxy:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-ts-proxy:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     networks:
       - default
@@ -267,6 +275,8 @@ services:
   # purpose, same reasoning as above.
   semantic-analysis-py-proxy:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-py-proxy:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     networks:
       - default
@@ -314,6 +324,8 @@ services:
   # the other three on purpose, same reasoning as above.
   semantic-analysis-java-proxy:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-java-proxy:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     networks:
       - default
@@ -357,6 +369,8 @@ services:
   # resolution: Maven Central only, same two hostnames as Java's proxy.
   semantic-analysis-kt-proxy:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-kt-proxy:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     networks:
       - default
@@ -408,6 +422,8 @@ services:
   # not a bug (see IDEAS.md item #2).
   semantic-analysis-php-proxy:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-php-proxy:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     networks:
       - default
@@ -450,6 +466,8 @@ services:
   # package metadata and package content, so a single host covers it.
   semantic-analysis-csharp-proxy:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-csharp-proxy:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     networks:
       - default
@@ -495,6 +513,8 @@ services:
   # a single host covers it.
   semantic-analysis-ruby-proxy:
     image: ghcr.io/codeveira/codeveira-semantic-analysis-ruby-proxy:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     networks:
       - default
@@ -503,6 +523,8 @@ services:
 
   sidekiq:
     image: ghcr.io/codeveira/codeveira:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     command: bundle exec sidekiq -C config/sidekiq.yml
     environment:
@@ -593,6 +615,8 @@ services:
   # port 7777 to this container. See the `app` service note above.
   lsp:
     image: ghcr.io/codeveira/codeveira-lsp:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     environment:
       CODEVEIRA_URL: http://app:3000
@@ -609,6 +633,8 @@ services:
   # "Domain & HTTPS" section below.
   nginx:
     image: ghcr.io/codeveira/codeveira-nginx:${IMAGE_TAG:-latest}
+    security_opt:
+      - no-new-privileges:true
     pull_policy: always
     ports:
       - "80:80"
