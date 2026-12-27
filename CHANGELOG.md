@@ -227,6 +227,8 @@ Added: `TRUSTED_PROXIES`, a comma-separated list of addresses or networks of pro
 
 Security: database backups (scheduled, "Back up now" and uploaded) were written readable by everyone (0644) into `./backup`, a directory on the host, where any account on the machine could read password digests, emails and every review. They are now 0600. Existing ones keep their mode: `chmod 600 backup/*.dump`.
 
+Added: a repository webhook's body now has `id` (the `X-Codeveira-Delivery` header's, the same on retries) and `at` (ISO 8601), inside the signature, so a receiver can turn away a captured request sent again, as with Veira Seal's and VeiraForge's.
+
 Security: live updates on a review page (new comments, CI results, progress) went to anyone holding the page's signed stream name. That name never expires and is the same for everyone, so a user taken off the repository, or someone with a name copied from another person's page, kept getting the review's comments as they were written. A subscription is now confirmed only for a user who may read that review at that moment. A session that has given its password but not yet its second factor can't open the live connection. Live connections a user already has open now end when they are taken off a repository or their account is disabled. They reconnect, and every stream is checked again.
 
 Security: `GET /webhooks/ci/review` (VeiraForge's `requires_review:`) answered "approved" when any review anywhere held the commit, so pushing the same commit to another repository and getting it approved there let it deploy. It now takes `repository` (the path on the platform, or a clone address), and then only that repository's reviews count. VeiraForge sends it from its next version; until then the old answer is given.
