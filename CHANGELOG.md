@@ -199,6 +199,8 @@ Secret scanning knows more formats: GitLab, npm and PyPI tokens, Anthropic and O
 
 New API tokens (personal, service account, the legacy one) start with `cvt_`, so secret scanning can recognise one pasted into code or a log; tokens made before keep working.
 
+VS Code extension: the API token is kept in VS Code's secret storage (**Codeveira: Set API Token**), no longer in plain text in settings.json where Settings Sync carried it; a token found in the settings is moved there at start. Not yet in a numbered extension release.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
