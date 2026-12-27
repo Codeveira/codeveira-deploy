@@ -213,6 +213,8 @@ Security: Slack, Teams and other webhook URLs saved in Settings no longer show i
 
 VS Code, JetBrains and Neovim: Check Connection (`:CodeveiraCheck`) warns when the Codeveira URL is plain http to another machine, since every request carries the API token.
 
+Azure DevOps repositories: the 500 MB cap on an unpacked source archive now also holds inside a single file of it; before, one huge file was unpacked into memory whole before the cap was checked.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
