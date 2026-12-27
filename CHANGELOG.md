@@ -215,6 +215,8 @@ VS Code, JetBrains and Neovim: Check Connection (`:CodeveiraCheck`) warns when t
 
 Azure DevOps repositories: the 500 MB cap on an unpacked source archive now also holds inside a single file of it; before, one huge file was unpacked into memory whole before the cap was checked.
 
+Security: replying to a notification email (reply-by-email) now takes the same access as commenting in the browser. Before, an account that had been disabled or taken off the repository could still comment, and approve with a `Reviewed-by:` line, through a reply address mailed to it earlier, for as long as that address was valid (180 days).
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
