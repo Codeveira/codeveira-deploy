@@ -18,10 +18,22 @@ spec:
       labels:
         {{- include "codeveira-common.selectorLabels" . | nindent 8 }}
     spec:
+      # As the app's pods: the runtime's default seccomp profile.
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: redis
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          # The image's entrypoint starts as root, takes the data directory
+          # over and drops to its own user: that needs these five, nothing
+          # more.
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+              add: ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETGID", "SETUID"]
           ports:
             - name: redis
               containerPort: 6379

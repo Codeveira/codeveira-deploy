@@ -18,10 +18,18 @@ spec:
         {{- include "codeveira-common.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: redis-replica
     spec:
+      # As the app's pods: the runtime's default seccomp profile.
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: redis-replica
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           # No volume -- mirrors docker-compose.sentinel.yml's redis-replica,
           # which is also ephemeral and re-syncs from the master on restart.
           command: ["valkey-server", "--replicaof", {{ .Values.master.host | quote }}, {{ .Values.master.port | quote }}]
