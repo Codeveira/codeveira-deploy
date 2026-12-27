@@ -56,6 +56,7 @@ server {
     ssl_ciphers HIGH:!aNULL:!MD5;
 
     client_max_body_size 512m;  # room for backup file uploads (see Settings → Backup)
+    server_tokens off;          # no nginx version in headers or error pages
 
     location / {
         proxy_pass http://localhost:3000;
