@@ -215,7 +215,7 @@ VS Code, JetBrains and Neovim: Check Connection (`:CodeveiraCheck`) warns when t
 
 Azure DevOps repositories: the 500 MB cap on an unpacked source archive now also holds inside a single file of it; before, one huge file was unpacked into memory whole before the cap was checked.
 
-Security: replying to a notification email (reply-by-email) now takes the same access as commenting in the browser. Before, an account that had been disabled or taken off the repository could still comment, and approve with a `Reviewed-by:` line, through a reply address mailed to it earlier, for as long as that address was valid (180 days).
+Security: replying to a notification email (reply-by-email) now takes the same access as commenting in the browser. Before, an account that had been disabled or taken off the repository could still comment, and approve with a `Reviewed-by:` line, through a reply address mailed to it earlier, for as long as that address was valid (180 days). A `Reviewed-by:`/`Acked-by:` approval by email is now also held by the same gates as the Approve button (unchecked checklist, risk score, ticket status, CI/SAST/dependency/secret gates), and is audited and sent to webhooks and trackers like one made in the browser.
 
 ### Changed
 
