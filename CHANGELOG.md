@@ -225,6 +225,8 @@ Fixed: an out-of-office reply to a notification was posted on the review as a co
 
 Security: `GET /webhooks/ci/review` (VeiraForge's `requires_review:`) answered "approved" when any review anywhere held the commit, so pushing the same commit to another repository and getting it approved there let it deploy. It now takes `repository` (the path on the platform, or a clone address), and then only that repository's reviews count. VeiraForge sends it from its next version; until then the old answer is given.
 
+Security: a CI result (`/webhooks/ci`, `/webhooks/ci/coverage`, `/webhooks/ci/sast`) went to whichever review a lookup by commit found first, in any repository. With the same commit pushed to another repository earlier, a failed run or SAST findings landed on that review, and the CI and SAST merge gates of the one it was for had nothing to block on. Results now go to every review holding the commit, or, when the CI sends `repository`, only to that repository's (VeiraForge does from its next version).
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
