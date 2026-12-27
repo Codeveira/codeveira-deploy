@@ -20,6 +20,8 @@ spec:
       labels:
         {{- include "codeveira-common.selectorLabels" . | nindent 8 }}
     spec:
+      # Nothing here talks to the Kubernetes API.
+      automountServiceAccountToken: false
       # As the app's pods: the runtime's default seccomp profile.
       securityContext:
         seccompProfile:

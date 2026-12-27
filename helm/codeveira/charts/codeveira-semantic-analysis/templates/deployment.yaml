@@ -24,6 +24,8 @@ spec:
         {{- include "codeveira-common.selectorLabels" $root | nindent 8 }}
         app.kubernetes.io/component: semantic-analysis-{{ $name }}
     spec:
+      # Nothing here talks to the Kubernetes API.
+      automountServiceAccountToken: false
       securityContext:
         seccompProfile:
           type: RuntimeDefault
@@ -121,6 +123,8 @@ spec:
         {{- include "codeveira-common.selectorLabels" $root | nindent 8 }}
         app.kubernetes.io/component: semantic-analysis-{{ $name }}-proxy
     spec:
+      # Nothing here talks to the Kubernetes API.
+      automountServiceAccountToken: false
       securityContext:
         seccompProfile:
           type: RuntimeDefault
