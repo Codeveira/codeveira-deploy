@@ -203,6 +203,8 @@ VS Code extension: the API token is kept in VS Code's secret storage (**Codeveir
 
 Security: a repository's instance URL with a password or token in it (`https://user:token@host`, `https://token@host`) is refused when it is set or changed: it was stored in the clear and shown in Settings, while the token field is encrypted. svn+ssh://user@host keeps its user. A repository saved before still saves other changes.
 
+Security: a request body over 32 MB is refused (413) before Rails parses it; only a backup upload may still be up to 512 MB. nginx lets 512 MB through for backups, so an unauthenticated webhook that size used to be parsed whole into memory.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
