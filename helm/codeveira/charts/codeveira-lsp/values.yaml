@@ -22,6 +22,15 @@ service:
   name: lsp
   port: 7777
   type: ClusterIP
+  # With type LoadBalancer or NodePort, "Local" keeps the editor's own
+  # address (Settings -> Access Control and the per-address limits judge
+  # it); the default, "Cluster", can replace it with a node's.
+  externalTrafficPolicy: ""
+
+# true when what's in front of the proxy (ingress-nginx's TCP services
+# with PROXY protocol, a load balancer set to send it) names the client in
+# a PROXY protocol v1 line first. A connection without one is then refused.
+proxyProtocol: false
 
 # codeveira-app's own base URL, used by the proxy to call back into Rails
 # for auth/data. Matches codeveira-app's fixed Service name by default.

@@ -35,6 +35,8 @@ spec:
               value: "7777"
             - name: LSP_PROXY_SHARED_SECRET
               value: {{ $secret | quote }}
+            - name: LSP_PROXY_PROTOCOL
+              value: {{ ternary "1" "0" .Values.proxyProtocol | quote }}
           ports:
             - name: lsp
               containerPort: 7777

@@ -7,6 +7,9 @@ metadata:
     {{- include "codeveira-common.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}
+  {{- with .Values.service.externalTrafficPolicy }}
+  externalTrafficPolicy: {{ . }}
+  {{- end }}
   selector:
     {{- include "codeveira-common.selectorLabels" . | nindent 4 }}
   ports:
