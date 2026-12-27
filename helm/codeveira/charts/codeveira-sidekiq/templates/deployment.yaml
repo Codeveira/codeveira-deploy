@@ -15,10 +15,15 @@ spec:
       labels:
         {{- include "codeveira-common.selectorLabels" . | nindent 8 }}
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: sidekiq
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
           command:
             {{- toYaml .Values.command | nindent 12 }}
           envFrom:

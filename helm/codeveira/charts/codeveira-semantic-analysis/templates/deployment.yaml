@@ -121,10 +121,16 @@ spec:
         {{- include "codeveira-common.selectorLabels" $root | nindent 8 }}
         app.kubernetes.io/component: semantic-analysis-{{ $name }}-proxy
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: proxy
           image: "{{ $root.Values.image.registry }}/codeveira-semantic-analysis{{ $lang.suffix }}-proxy:{{ $root.Values.image.tag }}"
           imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          # tinyproxy starts as root and drops to its own user itself.
+          securityContext:
+            allowPrivilegeEscalation: false
           ports:
             - name: http
               containerPort: 8888
