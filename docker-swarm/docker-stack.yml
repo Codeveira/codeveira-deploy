@@ -74,6 +74,9 @@ services:
   # brings it back, repeat until Redis answers.
   app:
     image: ghcr.io/codeveira/codeveira:${IMAGE_TAG:-latest}
+    networks:
+      - default
+      - lint_net
     environment:
       RAILS_ENV: production
       RAILS_LOG_TO_STDOUT: "true"
@@ -183,6 +186,11 @@ services:
 
   lint-runner:
     image: ghcr.io/codeveira/codeveira-lint-runner:${IMAGE_TAG:-latest}
+    # Only on lint_net, with app and sidekiq: not on the default network
+    # with db and redis (whoever reaches Redis can queue Sidekiq jobs), and
+    # no route out (the linters are in the image).
+    networks:
+      - lint_net
     # Analysis can run code from the repository it reads; the image's user
     # is non-root and needs no capabilities.
     cap_drop:
@@ -594,6 +602,7 @@ services:
       SEMANTIC_ANALYSIS_RUBY_TOKEN: ${SEMANTIC_ANALYSIS_RUBY_TOKEN:-}
     networks:
       - default
+      - lint_net
       - semantic_analysis_net
       - semantic_analysis_ts_net
       - semantic_analysis_py_net
@@ -644,6 +653,10 @@ services:
 networks:
   default:
     driver: overlay
+  # lint-runner and the two services that call it; internal: no way out.
+  lint_net:
+    driver: overlay
+    internal: true
   semantic_analysis_net:
     driver: overlay
     internal: true

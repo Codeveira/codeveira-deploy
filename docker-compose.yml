@@ -36,6 +36,9 @@ services:
   # to republish this port.
   app:
     image: ghcr.io/codeveira/codeveira:${IMAGE_TAG:-latest}
+    networks:
+      - default
+      - lint_net
     security_opt:
       - no-new-privileges:true
     pull_policy: always
@@ -148,6 +151,11 @@ services:
     cap_drop:
       - ALL
     pids_limit: ${ANALYZER_PIDS_LIMIT:-1024}
+    # Only on lint_net, with app and sidekiq: not on the default network
+    # with db and redis (whoever reaches Redis can queue Sidekiq jobs), and
+    # no route out (it needs none: the linters are in the image).
+    networks:
+      - lint_net
     restart: unless-stopped
 
   # Enterprise-only, opt-in per repository (Repository#semantic_analysis_enabled).
@@ -575,6 +583,7 @@ services:
       SEMANTIC_ANALYSIS_RUBY_TOKEN: ${SEMANTIC_ANALYSIS_RUBY_TOKEN:-}
     networks:
       - default
+      - lint_net
       - semantic_analysis_net
       - semantic_analysis_ts_net
       - semantic_analysis_py_net
@@ -655,6 +664,9 @@ services:
 
 networks:
   default: {}
+  # lint-runner and the two services that call it; internal: no gateway out.
+  lint_net:
+    internal: true
   # No route out except semantic-analysis-proxy's allow list (see that
   # service's comment above) — `internal: true` means Docker gives this
   # network no gateway to the outside world at all.
