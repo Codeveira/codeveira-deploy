@@ -26,6 +26,11 @@
 services:
   db:
     image: postgres:18
+    # The entrypoint starts as root, takes the data directory over and
+    # drops to the image's own user: these five are all it needs.
+    cap_drop:
+      - ALL
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     environment:
       POSTGRES_DB: codereview
       POSTGRES_USER: codereview
@@ -46,6 +51,11 @@ services:
 
   redis:
     image: valkey/valkey:9-alpine
+    # The entrypoint starts as root, takes the data directory over and
+    # drops to the image's own user: these five are all it needs.
+    cap_drop:
+      - ALL
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     volumes:
       - ${CODEVEIRA_DATA_DIR}/redis:/data
     healthcheck:
