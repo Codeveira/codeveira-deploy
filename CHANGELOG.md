@@ -201,6 +201,8 @@ New API tokens (personal, service account, the legacy one) start with `cvt_`, so
 
 VS Code extension: the API token is kept in VS Code's secret storage (**Codeveira: Set API Token**), no longer in plain text in settings.json where Settings Sync carried it; a token found in the settings is moved there at start. Not yet in a numbered extension release.
 
+Security: a repository's instance URL with a password or token in it (`https://user:token@host`, `https://token@host`) is refused when it is set or changed: it was stored in the clear and shown in Settings, while the token field is encrypted. svn+ssh://user@host keeps its user. A repository saved before still saves other changes.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
