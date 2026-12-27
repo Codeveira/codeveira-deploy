@@ -193,6 +193,8 @@ All notable changes to Codeveira are documented here.
 
 **Security:** once the authenticator app is on, the 2FA setup page no longer shows its secret again, and posting a code there no longer makes new recovery codes: a signed-in session alone (perhaps a stolen one) could copy the second factor. Moving to a new phone is disable (it takes a code), then set up again.
 
+**Security:** credentials in a diff (the secret scanner's token formats, private keys, high-entropy password assignments) are replaced by a marker before the diff goes to an AI bot or an embedding provider; the bot still sees that a secret is hardcoded there.
+
 ### Changed
 
 - Edit User has an **Activity in the audit log** link (admins, Extended licence) that opens the audit log filtered to that person.
