@@ -295,7 +295,7 @@ Security: the 32 MB request limit also applies to a chunked request, which has n
 
 Security: ActiveStorage's routes (`/rails/active_storage/...`) are no longer drawn. Nothing in Codeveira has attachments, but the routes were there, and anyone, signed in or not, could create blobs and write files to the server's disk (a direct upload, then a PUT to the disk service) until it filled up.
 
-Security: service accounts and AI bots can no longer sign in with a password on the sign-in form. They use API tokens, and the pages skip the second factor for them, so a password set on one (an admin can set one) was a way in without the 2FA everyone else must use.
+Security: service accounts and AI bots can no longer sign in with a password on the sign-in form. They use API tokens, and the pages skip the second factor for them, so a password set on one (an admin can set one) was a way in without the 2FA everyone else must use. The same holds for LDAP (a directory entry with a bot's username signed in as the bot) and for a GitHub/GitLab identity linked to one.
 
 Security: live updates on a review page (new comments, CI results, progress) went to anyone holding the page's signed stream name. That name never expires and is the same for everyone, so a user taken off the repository, or someone with a name copied from another person's page, kept getting the review's comments as they were written. A subscription is now confirmed only for a user who may read that review at that moment. A session that has given its password but not yet its second factor can't open the live connection. Live connections a user already has open now end when they are taken off a repository or their account is disabled. They reconnect, and every stream is checked again.
 
