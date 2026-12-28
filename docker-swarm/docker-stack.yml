@@ -31,10 +31,19 @@ services:
     cap_drop:
       - ALL
     cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    # A new install's app role (codereview) owns the database but isn't a
+    # superuser: ../postgres-init/10-app-role.sh (a Swarm config) makes it, once, on an empty
+    # data directory. POSTGRES_USER, the cluster's superuser, isn't used by
+    # Codeveira. An install from before keeps its role as it was.
     environment:
       POSTGRES_DB: codereview
-      POSTGRES_USER: codereview
+      POSTGRES_USER: postgres
+      APP_DB_USER: codereview
       POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set}
+    configs:
+      - source: pg_app_role
+        target: /docker-entrypoint-initdb.d/10-app-role.sh
+        mode: 0555
     volumes:
       - ${CODEVEIRA_DATA_DIR:?CODEVEIRA_DATA_DIR must be set}/pgdata:/var/lib/postgresql
     healthcheck:
@@ -718,3 +727,7 @@ volumes:
   semantic_analysis_php_composer:
   semantic_analysis_csharp_nuget:
   semantic_analysis_ruby_bundle:
+
+configs:
+  pg_app_role:
+    file: ../postgres-init/10-app-role.sh
