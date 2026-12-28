@@ -133,6 +133,10 @@ integrations:
   lintRunnerToken: ""
   inboundEmailDomain: ""
   railsInboundEmailPassword: ""
+  # Emailed patches: your mail server's name in its Authentication-Results
+  # header (the part before the first ';', e.g. mx.example.com). Empty: no
+  # sender is vouched for, so every emailed patch is "Email contributor"'s.
+  mailAuthservId: ""
   ldapHost: ""
   ldapPort: "389"
   ldapSsl: "false"

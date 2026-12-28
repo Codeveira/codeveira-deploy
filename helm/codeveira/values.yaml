@@ -23,8 +23,8 @@ global:
     # Password Valkey asks for, letters and digits only (it goes into the
     # app's REDIS_URL); set one on a new install: `openssl rand -hex 32`.
     # Empty: none, as before -- then any pod that gets past the
-    # NetworkPolicy can queue Sidekiq jobs. Not with
-    # codeveira-redis-sentinel yet.
+    # NetworkPolicy can queue Sidekiq jobs. Works with
+    # codeveira-redis-sentinel too (replica, sentinels and app).
     password: ""
     # Optional. Only relevant once you enable codeveira-redis-sentinel
     # below -- overrides codeveira-app/codeveira-sidekiq's own
@@ -52,6 +52,9 @@ global:
   # here once instead of repeating them in both the feature subchart's
   # values and codeveira-app/codeveira-sidekiq's.
   # integrations:
+  #   # Emailed patches: your mail server's name in Authentication-Results
+  #   # (both app and sidekiq read it); empty, no sender is vouched for.
+  #   mailAuthservId: ""
   #   symbolIndexerToken: ""
   #   lintRunnerToken: ""
   #   lspProxySharedSecret: ""
