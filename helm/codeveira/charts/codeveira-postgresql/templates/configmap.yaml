@@ -1,0 +1,13 @@
+{{- if .Values.enabled }}
+# Run once by the image's entrypoint on an empty data directory (a new
+# install): makes the app's role, owner of its database but no superuser.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "codeveira-common.fullname" . }}-init
+  labels:
+    {{- include "codeveira-common.labels" . | nindent 4 }}
+data:
+  10-app-role.sh: |
+{{ .Files.Get "files/10-app-role.sh" | indent 4 }}
+{{- end }}

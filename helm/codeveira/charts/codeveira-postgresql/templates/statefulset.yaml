@@ -41,7 +41,13 @@ spec:
           env:
             - name: POSTGRES_DB
               value: {{ $dbName | quote }}
+            # A new install's app role ($dbUser) owns the database but
+            # isn't a superuser (files/10-app-role.sh, run once on an
+            # empty data directory); POSTGRES_USER is the cluster's own
+            # superuser. An install from before keeps its role as it was.
             - name: POSTGRES_USER
+              value: postgres
+            - name: APP_DB_USER
               value: {{ $dbUser | quote }}
             - name: POSTGRES_PASSWORD
               valueFrom:
@@ -56,6 +62,9 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
           readinessProbe:
             exec:
               command: ["pg_isready", "-U", "{{ $dbUser }}"]
@@ -68,8 +77,12 @@ spec:
             periodSeconds: 10
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-      {{- if not .Values.persistence.enabled }}
       volumes:
+        - name: init
+          configMap:
+            name: {{ $name }}-init
+            defaultMode: 0555
+      {{- if not .Values.persistence.enabled }}
         - name: data
           emptyDir: {}
       {{- end }}
