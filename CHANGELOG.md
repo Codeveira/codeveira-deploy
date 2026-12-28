@@ -325,7 +325,7 @@ Security: Settings → Needs attention says when Codeveira connects to its datab
 
 Fixed: no mail goes to the bots' and service accounts' made-up `@codeveira.internal` addresses (for example an approval of a review by "Outside contributor"); your mail server no longer gets bounces for them.
 
-Security: Settings → Needs attention says when Redis (Valkey) asks for no password; `upgrade.sh` points that out too, and a superuser database role.
+Security: Settings → Needs attention says when emailed patches arrive without MAIL_AUTHSERV_ID (every one then by "Email contributor"), and when Redis (Valkey) asks for no password; `upgrade.sh` points that out too, and a superuser database role.
 
 Security: nokogiri 1.19.8 (GHSA-gqcm-cgjr-rj43: excessive memory use parsing HTML5).
 
