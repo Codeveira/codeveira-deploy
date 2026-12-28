@@ -1,10 +1,13 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-.PHONY: reset-access help update rollout backup upgrade ps logs
+.PHONY: reset-access help doctor update rollout backup upgrade ps logs
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /|/' | column -t -s '|'
+
+doctor: ## Check .env and this host before starting, and say what's wrong (changes nothing)
+	@./doctor.sh
 
 update: ## Pull the latest images and recreate (brief gap while app restarts)
 	docker compose pull

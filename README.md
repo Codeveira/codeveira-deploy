@@ -31,6 +31,7 @@ cp .env.example .env
 # ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT (generate with:
 # docker compose run --rm app rails db:encryption:init);
 # recommended: REDIS_PASSWORD (openssl rand -hex 32)
+make doctor   # checks .env, Docker and the image, says what's wrong, changes nothing
 
 # 3. Start
 docker compose up -d

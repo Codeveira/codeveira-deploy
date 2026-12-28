@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# Checks a Codeveira deployment's .env and host before `docker compose up`
+# or `make upgrade`, and says what's wrong: `make doctor`. Changes nothing.
+set -u
+cd "$(dirname "$0")" || exit 1
+
+fails=0
+warns=0
+ok()   { printf '  ok    %s\n' "$1"; }
+warn() { printf '  WARN  %s\n' "$1"; warns=$((warns + 1)); }
+fail() { printf '  FAIL  %s\n' "$1"; fails=$((fails + 1)); }
+
+# The value .env gives name, "" if none (the last line wins, like compose).
+env_get() {
+	[ -f .env ] || return 0
+	grep -E "^[[:space:]]*$1=" .env | tail -n 1 | sed -E "s/^[[:space:]]*$1=//; s/^[\"']//; s/[\"']$//"
+}
+
+echo "Tools"
+if command -v docker >/dev/null 2>&1; then ok "docker: $(docker --version | head -n 1)"; else fail "docker isn't installed"; fi
+if docker compose version >/dev/null 2>&1; then ok "docker compose: $(docker compose version --short 2>/dev/null)"; else fail "docker compose (v2) isn't available"; fi
+if docker info >/dev/null 2>&1; then ok "the Docker daemon answers"; else fail "the Docker daemon doesn't answer (is it running, and may this user use it?)"; fi
+
+echo ".env"
+if [ ! -f .env ]; then
+	fail ".env is missing: cp .env.example .env, then fill it in"
+else
+	ok ".env exists"
+	pw="$(env_get DB_PASSWORD)"
+	case "$pw" in
+	"") fail "DB_PASSWORD is empty" ;;
+	your_secure_password) fail "DB_PASSWORD is still the example's" ;;
+	*[!A-Za-z0-9]*) warn "DB_PASSWORD has characters other than letters and digits: it goes into a URL, where / @ # : ? break it" ;;
+	*) if [ ${#pw} -lt 12 ]; then warn "DB_PASSWORD is shorter than 12 characters"; else ok "DB_PASSWORD is set"; fi ;;
+	esac
+	pw="$(env_get ADMIN_PASSWORD)"
+	case "$pw" in
+	"") fail "ADMIN_PASSWORD is empty" ;;
+	change-me-before-first-run) fail "ADMIN_PASSWORD is still the example's" ;;
+	*) if [ ${#pw} -lt 12 ]; then warn "ADMIN_PASSWORD is shorter than 12 characters"; else ok "ADMIN_PASSWORD is set"; fi ;;
+	esac
+	skb="$(env_get SECRET_KEY_BASE)"
+	if [ -z "$skb" ] && [ -z "$(env_get RAILS_MASTER_KEY)" ]; then
+		fail "SECRET_KEY_BASE is empty (openssl rand -hex 64)"
+	elif [ -n "$skb" ] && [ ${#skb} -lt 64 ]; then
+		warn "SECRET_KEY_BASE is shorter than 64 characters (openssl rand -hex 64)"
+	else
+		ok "SECRET_KEY_BASE is set"
+	fi
+	p="$(env_get ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY)"
+	d="$(env_get ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY)"
+	s="$(env_get ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT)"
+	if [ -z "$p" ] || [ -z "$d" ] || [ -z "$s" ]; then
+		fail "an ACTIVE_RECORD_ENCRYPTION_* key is empty: set all three (openssl rand -hex 32 each)"
+	elif [ "$p" = "$d" ] || [ "$p" = "$s" ] || [ "$d" = "$s" ]; then
+		fail "the three ACTIVE_RECORD_ENCRYPTION_* values must differ"
+	else
+		ok "the ACTIVE_RECORD_ENCRYPTION_* keys are set (keep a copy with the backups: without them encrypted columns can't be read)"
+	fi
+	host="$(env_get APP_HOST)"
+	case "$host" in
+	"" | https://codereview.example.com) fail "APP_HOST isn't set to your address (e.g. https://codereview.yourcompany.com)" ;;
+	*/) fail "APP_HOST ends in /: leave it out" ;;
+	https://*) ok "APP_HOST is $host" ;;
+	http://*) warn "APP_HOST is http://: links in mails and webhooks go out unencrypted" ;;
+	*) fail "APP_HOST isn't an http(s) URL" ;;
+	esac
+	case "$(env_get SMTP_HOST)" in
+	"") warn "SMTP_HOST is empty: Codeveira sends no mail (invitations, notifications, password resets)" ;;
+	smtp.example.com) warn "SMTP_HOST is still the example's: mail won't go out" ;;
+	*) ok "SMTP_HOST is set" ;;
+	esac
+	if [ -z "$(env_get REDIS_PASSWORD)" ]; then warn "REDIS_PASSWORD is empty: anything on the Docker network can queue Sidekiq jobs (openssl rand -hex 32)"; else ok "REDIS_PASSWORD is set"; fi
+	inbound="$(env_get INBOUND_EMAIL_DOMAIN)"
+	if [ -n "$inbound" ] && [ "$inbound" != mail.example.com ] && [ -z "$(env_get MAIL_AUTHSERV_ID)" ]; then
+		warn "INBOUND_EMAIL_DOMAIN is set but MAIL_AUTHSERV_ID isn't: every emailed patch is by \"Email contributor\", nobody's vouched for"
+	fi
+fi
+
+echo "Compose"
+if docker compose config -q >/dev/null 2>&1; then ok "docker-compose.yml and .env resolve"; else fail "docker compose config fails: run it to see why"; fi
+
+# A running stack: is the app's database role a superuser (installs from
+# before the non-superuser role)?
+if [ -n "$(docker compose ps -q db 2>/dev/null)" ]; then
+	echo "Database"
+	super="$(docker compose exec -T db psql -U codereview -d codereview -Atc "SELECT rolsuper FROM pg_roles WHERE rolname = current_user" 2>/dev/null || true)"
+	case "$super" in
+	t) warn "codereview is the database's superuser: back up, stop everything but db, and run ./drop-db-superuser.sh" ;;
+	f) ok "codereview isn't a database superuser" ;;
+	*) warn "couldn't ask the database whether codereview is a superuser" ;;
+	esac
+fi
+
+if [ -f .env ] && command -v curl >/dev/null 2>&1; then
+	echo "Published image"
+	tag="$(env_get IMAGE_TAG)"
+	tag="${tag:-latest}"
+	token="$(curl -fsS "https://ghcr.io/token?scope=repository:codeveira/codeveira:pull" 2>/dev/null | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')"
+	if [ -z "$token" ]; then
+		warn "ghcr.io/codeveira/codeveira isn't public: docker login ghcr.io first"
+	else
+		code="$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $token" \
+			-H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.docker.distribution.manifest.v2+json' \
+			"https://ghcr.io/v2/codeveira/codeveira/manifests/$tag")"
+		if [ "$code" = 200 ]; then ok "ghcr.io/codeveira/codeveira:$tag is published"; else fail "ghcr.io/codeveira/codeveira:$tag isn't there (HTTP $code)"; fi
+	fi
+fi
+
+echo
+if [ "$fails" -gt 0 ]; then
+	echo "$fails problem(s), $warns warning(s): fix the problems before starting."
+	exit 1
+fi
+echo "No problems, $warns warning(s)."
