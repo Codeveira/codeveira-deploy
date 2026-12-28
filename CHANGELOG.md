@@ -321,6 +321,8 @@ Security: `REDIS_PASSWORD` now works with `docker-compose.sentinel.yml` too: the
 
 Security: the Ruby, C# and PHP semantic analyzers keep each repository's dependencies (gems, NuGet packages, Composer cache) in a folder of its own on their cache volume, so packages one repository's restore put there never reach another repository's analysis. The size cap still covers the whole volume. Needs the new analyzer images and app together; an older app's requests share one folder, as before.
 
+Security: Settings → Needs attention says when Codeveira connects to its database as a superuser, and points to `./drop-db-superuser.sh`.
+
 Security: live updates on a review page (new comments, CI results, progress) went to anyone holding the page's signed stream name. That name never expires and is the same for everyone, so a user taken off the repository, or someone with a name copied from another person's page, kept getting the review's comments as they were written. A subscription is now confirmed only for a user who may read that review at that moment. A session that has given its password but not yet its second factor can't open the live connection. Live connections a user already has open now end when they are taken off a repository or their account is disabled. They reconnect, and every stream is checked again.
 
 Security: `GET /webhooks/ci/review` (VeiraForge's `requires_review:`) answered "approved" when any review anywhere held the commit, so pushing the same commit to another repository and getting it approved there let it deploy. It now takes `repository` (the path on the platform, or a clone address), and then only that repository's reviews count. VeiraForge sends it from its next version; until then the old answer is given.
