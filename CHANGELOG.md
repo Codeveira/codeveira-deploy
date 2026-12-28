@@ -331,7 +331,7 @@ Security: nokogiri 1.19.8 (GHSA-gqcm-cgjr-rj43: excessive memory use parsing HTM
 
 `make doctor` (doctor.sh): checks .env (example values left in, encryption keys, APP_HOST, SMTP, REDIS_PASSWORD, MAIL_AUTHSERV_ID), Docker, the published image and, with the stack running, whether the app's database role is a superuser. Changes nothing.
 
-Security: with LDAP login, a directory entry named like a bot or service account (lint-bot, outside-contributor, email-contributor...) no longer takes over that account's email (and with it the mail about its reviews); the login is refused.
+Security: a GitHub/GitLab/Gitea sign-in whose email matches a bot's or service account's made-up address no longer links to it and signs in as it. With LDAP login, a directory entry named like a bot or service account (lint-bot, outside-contributor, email-contributor...) no longer takes over that account's email (and with it the mail about its reviews); the login is refused.
 
 Security: live updates on a review page (new comments, CI results, progress) went to anyone holding the page's signed stream name. That name never expires and is the same for everyone, so a user taken off the repository, or someone with a name copied from another person's page, kept getting the review's comments as they were written. A subscription is now confirmed only for a user who may read that review at that moment. A session that has given its password but not yet its second factor can't open the live connection. Live connections a user already has open now end when they are taken off a repository or their account is disabled. They reconnect, and every stream is checked again.
 
