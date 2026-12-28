@@ -84,6 +84,8 @@ This needs the bundled nginx in front, since it relies on scaling `app` to two c
 
 Or `make upgrade`. `db` and `redis` are never touched by this — their images are pinned directly in `docker-compose.yml`, not tied to `${IMAGE_TAG}`, so a routine app upgrade never bumps the database engine (a Postgres/Redis version upgrade is its own separate, deliberate migration).
 
+Installed before the database got an app role that isn't a superuser? `./drop-db-superuser.sh` switches an existing Compose install over: `codereview` keeps the database and everything in it but stops being the cluster superuser, so a hole at the SQL level can't run programs in the db container (`COPY ... TO PROGRAM`). Back up first and stop everything but `db` (the script says how); running it twice is harmless. Swarm: `DB_EXEC="docker exec -i <db container>" ./drop-db-superuser.sh`. Helm installs: run its SQL by hand, or ask us.
+
 Everything this step 3 recreates is off the request path except one: the bundled `nginx` container. It only ever runs as a single instance here, so if its image changed, recreating it is a genuine few-second gap — the one part of this deployment mode that a same-host `docker compose` setup can't route around. Avoiding that too would need actual multi-node HA in front of nginx itself, not something this compose file (or `rollout.sh`) provides.
 
 ## IDE plugins
