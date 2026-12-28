@@ -317,6 +317,8 @@ Security: semantic analysis for Ruby, C# and PHP runs some of the repository's o
 
 Security: `./drop-db-superuser.sh` switches an install from before the non-superuser app role over: `codereview` keeps its database but is no longer the cluster superuser (renamed to `postgres`). Back up and stop everything but `db` first.
 
+Security: `REDIS_PASSWORD` now works with `docker-compose.sentinel.yml` too: the replica asks for it, both Valkey servers log in to whichever is master with it (also after a failover), and the sentinels use it (`sentinel auth-pass`).
+
 Security: live updates on a review page (new comments, CI results, progress) went to anyone holding the page's signed stream name. That name never expires and is the same for everyone, so a user taken off the repository, or someone with a name copied from another person's page, kept getting the review's comments as they were written. A subscription is now confirmed only for a user who may read that review at that moment. A session that has given its password but not yet its second factor can't open the live connection. Live connections a user already has open now end when they are taken off a repository or their account is disabled. They reconnect, and every stream is checked again.
 
 Security: `GET /webhooks/ci/review` (VeiraForge's `requires_review:`) answered "approved" when any review anywhere held the commit, so pushing the same commit to another repository and getting it approved there let it deploy. It now takes `repository` (the path on the platform, or a clone address), and then only that repository's reviews count. VeiraForge sends it from its next version; until then the old answer is given.

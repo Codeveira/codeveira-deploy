@@ -38,9 +38,11 @@ services:
     cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     # With REDIS_PASSWORD set (.env), Valkey asks for it: otherwise anything
     # else on the network could queue Sidekiq jobs. Empty: no password.
+    # (--masterauth: under docker-compose.sentinel.yml it may become a
+    # replica after a failover, and then logs in to the new master.)
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
-    command: ["sh", "-c", 'if [ -n "$$REDIS_PASSWORD" ]; then exec docker-entrypoint.sh valkey-server --requirepass "$$REDIS_PASSWORD"; else exec docker-entrypoint.sh valkey-server; fi']
+    command: ["sh", "-c", 'if [ -n "$$REDIS_PASSWORD" ]; then exec docker-entrypoint.sh valkey-server --requirepass "$$REDIS_PASSWORD" --masterauth "$$REDIS_PASSWORD"; else exec docker-entrypoint.sh valkey-server; fi']
     volumes:
       - ./redis:/data
     healthcheck:

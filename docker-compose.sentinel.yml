@@ -9,6 +9,10 @@
 # three sentinels (quorum 2 of 3 — see redis-sentinel/sentinel.conf.template),
 # and points `app`/`sidekiq` at REDIS_SENTINELS instead of a fixed host —
 # see lib/redis_sentinel_config.rb for the client-side logic this enables.
+# REDIS_PASSWORD (.env) works here too: the replica asks for it and logs
+# in with it, the sentinels log in with it (`sentinel auth-pass`), and the
+# app passes it to whichever master Sentinel names. The sentinels
+# themselves take no password.
 #
 # IMPORTANT when tearing this down: if a failover has ever actually happened
 # (redis-replica got promoted), Sentinel reconfigures the ORIGINAL `redis`
@@ -23,9 +27,13 @@
 services:
   redis-replica:
     image: valkey/valkey:9-alpine
-    command: valkey-server --replicaof redis 6379
+    # Same REDIS_PASSWORD as `redis`: asked of clients, and used to log in
+    # to whichever is master.
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command: ["sh", "-c", 'if [ -n "$$REDIS_PASSWORD" ]; then exec valkey-server --replicaof redis 6379 --requirepass "$$REDIS_PASSWORD" --masterauth "$$REDIS_PASSWORD"; else exec valkey-server --replicaof redis 6379; fi']
     healthcheck:
-      test: ["CMD", "valkey-cli", "ping"]
+      test: ["CMD-SHELL", 'if [ -n "$$REDIS_PASSWORD" ]; then export REDISCLI_AUTH="$$REDIS_PASSWORD"; fi; valkey-cli ping | grep -q PONG']
       interval: 5s
       timeout: 3s
       retries: 5
@@ -38,7 +46,9 @@ services:
     image: valkey/valkey:9-alpine
     volumes:
       - ./redis-sentinel/sentinel.conf.template:/etc/redis/sentinel.conf.template:ro
-    command: sh -c "cp /etc/redis/sentinel.conf.template /tmp/sentinel.conf && valkey-server /tmp/sentinel.conf --sentinel"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command: ["sh", "-c", 'cp /etc/redis/sentinel.conf.template /tmp/sentinel.conf && if [ -n "$$REDIS_PASSWORD" ]; then echo "sentinel auth-pass mymaster $$REDIS_PASSWORD" >> /tmp/sentinel.conf; fi && exec valkey-server /tmp/sentinel.conf --sentinel']
     healthcheck:
       test: ["CMD", "valkey-cli", "-p", "26379", "ping"]
       interval: 5s
@@ -53,7 +63,9 @@ services:
     image: valkey/valkey:9-alpine
     volumes:
       - ./redis-sentinel/sentinel.conf.template:/etc/redis/sentinel.conf.template:ro
-    command: sh -c "cp /etc/redis/sentinel.conf.template /tmp/sentinel.conf && valkey-server /tmp/sentinel.conf --sentinel"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command: ["sh", "-c", 'cp /etc/redis/sentinel.conf.template /tmp/sentinel.conf && if [ -n "$$REDIS_PASSWORD" ]; then echo "sentinel auth-pass mymaster $$REDIS_PASSWORD" >> /tmp/sentinel.conf; fi && exec valkey-server /tmp/sentinel.conf --sentinel']
     healthcheck:
       test: ["CMD", "valkey-cli", "-p", "26379", "ping"]
       interval: 5s
@@ -68,7 +80,9 @@ services:
     image: valkey/valkey:9-alpine
     volumes:
       - ./redis-sentinel/sentinel.conf.template:/etc/redis/sentinel.conf.template:ro
-    command: sh -c "cp /etc/redis/sentinel.conf.template /tmp/sentinel.conf && valkey-server /tmp/sentinel.conf --sentinel"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command: ["sh", "-c", 'cp /etc/redis/sentinel.conf.template /tmp/sentinel.conf && if [ -n "$$REDIS_PASSWORD" ]; then echo "sentinel auth-pass mymaster $$REDIS_PASSWORD" >> /tmp/sentinel.conf; fi && exec valkey-server /tmp/sentinel.conf --sentinel']
     healthcheck:
       test: ["CMD", "valkey-cli", "-p", "26379", "ping"]
       interval: 5s
