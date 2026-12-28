@@ -56,10 +56,15 @@ services:
     cap_drop:
       - ALL
     cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    # With REDIS_PASSWORD set (.env), Valkey asks for it: otherwise anything
+    # else on the network could queue Sidekiq jobs. Empty: no password.
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command: ["sh", "-c", 'if [ -n "$$REDIS_PASSWORD" ]; then exec docker-entrypoint.sh valkey-server --requirepass "$$REDIS_PASSWORD"; else exec docker-entrypoint.sh valkey-server; fi']
     volumes:
       - ${CODEVEIRA_DATA_DIR}/redis:/data
     healthcheck:
-      test: ["CMD", "valkey-cli", "ping"]
+      test: ["CMD-SHELL", 'if [ -n "$$REDIS_PASSWORD" ]; then export REDISCLI_AUTH="$$REDIS_PASSWORD"; fi; valkey-cli ping | grep -q PONG']
       interval: 5s
       timeout: 3s
       retries: 5
@@ -92,7 +97,8 @@ services:
       RAILS_LOG_TO_STDOUT: "true"
       RAILS_SERVE_STATIC_FILES: "true"
       DATABASE_URL: postgresql://codereview:${DB_PASSWORD:?DB_PASSWORD must be set}@db/codereview
-      REDIS_URL: redis://redis:6379/0
+      # REDIS_AUTH is ":PASSWORD@" when REDIS_PASSWORD is set (deploy.sh).
+      REDIS_URL: redis://${REDIS_AUTH:-}redis:6379/0
       SECRET_KEY_BASE: ${SECRET_KEY_BASE}
       ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: ${ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY}
       ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: ${ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY}
@@ -573,7 +579,8 @@ services:
     environment:
       RAILS_ENV: production
       DATABASE_URL: postgresql://codereview:${DB_PASSWORD:?DB_PASSWORD must be set}@db/codereview
-      REDIS_URL: redis://redis:6379/0
+      # REDIS_AUTH is ":PASSWORD@" when REDIS_PASSWORD is set (deploy.sh).
+      REDIS_URL: redis://${REDIS_AUTH:-}redis:6379/0
       SECRET_KEY_BASE: ${SECRET_KEY_BASE}
       ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: ${ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY}
       ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: ${ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY}

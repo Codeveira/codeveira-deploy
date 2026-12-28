@@ -29,7 +29,8 @@ cp .env.example .env
 # Edit .env — required: DB_PASSWORD, SECRET_KEY_BASE, APP_HOST,
 # ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY, ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY,
 # ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT (generate with:
-# docker compose run --rm app rails db:encryption:init)
+# docker compose run --rm app rails db:encryption:init);
+# recommended: REDIS_PASSWORD (openssl rand -hex 32)
 
 # 3. Start
 docker compose up -d

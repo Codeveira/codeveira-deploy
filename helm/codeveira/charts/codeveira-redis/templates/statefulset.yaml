@@ -1,6 +1,7 @@
 {{- if .Values.enabled }}
 {{- $name := include "codeveira-common.fullname" . -}}
 {{- $svcName := .Values.service.name | default $name -}}
+{{- $password := ((.Values.global).redis).password | default "" -}}
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -36,6 +37,16 @@ spec:
             capabilities:
               drop: ["ALL"]
               add: ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETGID", "SETUID"]
+          {{- if $password }}
+          # global.redis.password: Valkey asks for it.
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $name }}-auth
+                  key: password
+          command: ["sh", "-c", 'exec docker-entrypoint.sh valkey-server --requirepass "$REDIS_PASSWORD"']
+          {{- end }}
           ports:
             - name: redis
               containerPort: 6379
@@ -44,12 +55,12 @@ spec:
               mountPath: /data
           readinessProbe:
             exec:
-              command: ["valkey-cli", "ping"]
+              command: ["sh", "-c", 'if [ -n "$REDIS_PASSWORD" ]; then export REDISCLI_AUTH="$REDIS_PASSWORD"; fi; valkey-cli ping | grep -q PONG']
             initialDelaySeconds: 5
             periodSeconds: 5
           livenessProbe:
             exec:
-              command: ["valkey-cli", "ping"]
+              command: ["sh", "-c", 'if [ -n "$REDIS_PASSWORD" ]; then export REDISCLI_AUTH="$REDIS_PASSWORD"; fi; valkey-cli ping | grep -q PONG']
             initialDelaySeconds: 15
             periodSeconds: 10
           resources:

@@ -20,6 +20,12 @@ global:
   redis:
     host: redis            # matches codeveira-redis's fixed Service name
     port: 6379
+    # Password Valkey asks for, letters and digits only (it goes into the
+    # app's REDIS_URL); set one on a new install: `openssl rand -hex 32`.
+    # Empty: none, as before -- then any pod that gets past the
+    # NetworkPolicy can queue Sidekiq jobs. Not with
+    # codeveira-redis-sentinel yet.
+    password: ""
     # Optional. Only relevant once you enable codeveira-redis-sentinel
     # below -- overrides codeveira-app/codeveira-sidekiq's own
     # redisSentinel.* defaults in one place. See

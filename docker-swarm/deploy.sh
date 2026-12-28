@@ -23,6 +23,10 @@ set +a
 
 : "${CODEVEIRA_DATA_DIR:?CODEVEIRA_DATA_DIR must be set in .env}"
 
+# The app's Redis URL carries the password, if any; docker stack deploy
+# can't build that part itself.
+export REDIS_AUTH="${REDIS_PASSWORD:+:${REDIS_PASSWORD}@}"
+
 docker stack deploy -c docker-stack.yml codeveira
 
 echo

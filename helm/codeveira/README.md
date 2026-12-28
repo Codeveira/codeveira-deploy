@@ -187,6 +187,8 @@ global:
   appHost: codeveira.example.com
   database:
     password: "<random>"
+  redis:
+    password: "<openssl rand -hex 32>"   # Valkey asks for it; leave out for none
   rails:
     secretKeyBase: "<rails secret>"
     encryptionPrimaryKey: "<...>"
