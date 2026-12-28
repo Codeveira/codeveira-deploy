@@ -327,6 +327,8 @@ Fixed: no mail goes to the bots' and service accounts' made-up `@codeveira.inter
 
 Security: Settings → Needs attention says when Redis (Valkey) asks for no password; `upgrade.sh` points that out too, and a superuser database role.
 
+Security: nokogiri 1.19.8 (GHSA-gqcm-cgjr-rj43: excessive memory use parsing HTML5).
+
 Security: live updates on a review page (new comments, CI results, progress) went to anyone holding the page's signed stream name. That name never expires and is the same for everyone, so a user taken off the repository, or someone with a name copied from another person's page, kept getting the review's comments as they were written. A subscription is now confirmed only for a user who may read that review at that moment. A session that has given its password but not yet its second factor can't open the live connection. Live connections a user already has open now end when they are taken off a repository or their account is disabled. They reconnect, and every stream is checked again.
 
 Security: `GET /webhooks/ci/review` (VeiraForge's `requires_review:`) answered "approved" when any review anywhere held the commit, so pushing the same commit to another repository and getting it approved there let it deploy. It now takes `repository` (the path on the platform, or a clone address), and then only that repository's reviews count. VeiraForge sends it from its next version; until then the old answer is given.
