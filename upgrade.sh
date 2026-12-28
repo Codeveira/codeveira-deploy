@@ -81,3 +81,10 @@ else
 fi
 
 log "done. db and redis were left untouched -- see README for engine-version upgrades."
+# Installs from before the non-superuser app role: say how to switch.
+if [ "$(docker compose exec -T db psql -U codereview -d codereview -Atc "SELECT rolsuper FROM pg_roles WHERE rolname = current_user" 2>/dev/null || true)" = "t" ]; then
+  log "note: the app connects to Postgres as codereview, a superuser. To take that away: stop everything but db, run ./drop-db-superuser.sh, then docker compose up -d (README: One-command upgrade)."
+fi
+if [ -z "$(grep -E '^REDIS_PASSWORD=.+' .env 2>/dev/null || true)" ]; then
+  log "note: REDIS_PASSWORD isn't set in .env: anything on the Docker network can queue Sidekiq jobs. Set one (openssl rand -hex 32), then docker compose up -d."
+fi
