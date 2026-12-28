@@ -59,8 +59,24 @@ server {
     ssl_prefer_server_ciphers off;
     ssl_session_tickets off;
 
-    client_max_body_size 512m;  # room for backup file uploads (see Settings → Backup)
+    client_max_body_size 32m;   # the app takes 32 MB at most; a larger limit lets anyone fill nginx's temp disk
     server_tokens off;          # no nginx version in headers or error pages
+
+    # Backup uploads (Settings → Backup) may be up to 512 MB.
+    location = /settings/backup/upload {
+        client_max_body_size 512m;
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_redirect off;
+        proxy_read_timeout 90;
+    }
 
     location / {
         proxy_pass http://localhost:3000;
