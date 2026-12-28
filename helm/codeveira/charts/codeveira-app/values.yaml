@@ -88,7 +88,14 @@ forceSsl: true
 # "off": no daily (or after-deploy) check of ghcr.io for a newer version.
 updateCheck: ""
 # Extra proxies (IPs/CIDRs, comma-separated) whose X-Forwarded-For to trust,
-# beyond the private ranges Rails already trusts.
+# beyond the private ranges Rails already trusts. Rails trusts the ingress
+# controller (a private pod address), so the controller must *replace* the
+# client's X-Forwarded-For, not append to it: ingress-nginx does by default
+# (use-forwarded-headers: false); HAProxy's `option forwardfor` appends, and
+# then a client can pick the address the login limit, Access Control and the
+# audit log see. Behind a cloud load balancer in front of the controller,
+# let the controller learn the client from it (PROXY protocol or its trusted
+# ranges), not from the client's header.
 trustedProxies: ""
 
 admin:
