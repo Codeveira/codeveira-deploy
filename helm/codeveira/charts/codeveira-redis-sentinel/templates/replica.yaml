@@ -34,18 +34,28 @@ spec:
               drop: ["ALL"]
           # No volume -- mirrors docker-compose.sentinel.yml's redis-replica,
           # which is also ephemeral and re-syncs from the master on restart.
-          command: ["valkey-server", "--replicaof", {{ .Values.master.host | quote }}, {{ .Values.master.port | quote }}]
+          # With global.redis.password: asked of clients, and used to log in
+          # to whichever is master.
+          {{- if ((.Values.global).redis).password }}
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-sentinel-auth
+                  key: password
+          {{- end }}
+          command: ["sh", "-c", 'if [ -n "$REDIS_PASSWORD" ]; then exec valkey-server --replicaof "$0" "$1" --requirepass "$REDIS_PASSWORD" --masterauth "$REDIS_PASSWORD"; else exec valkey-server --replicaof "$0" "$1"; fi', {{ .Values.master.host | quote }}, {{ .Values.master.port | quote }}]
           ports:
             - name: redis
               containerPort: 6379
           readinessProbe:
             exec:
-              command: ["valkey-cli", "ping"]
+              command: ["sh", "-c", 'if [ -n "$REDIS_PASSWORD" ]; then export REDISCLI_AUTH="$REDIS_PASSWORD"; fi; valkey-cli ping | grep -q PONG']
             initialDelaySeconds: 5
             periodSeconds: 5
           livenessProbe:
             exec:
-              command: ["valkey-cli", "ping"]
+              command: ["sh", "-c", 'if [ -n "$REDIS_PASSWORD" ]; then export REDISCLI_AUTH="$REDIS_PASSWORD"; fi; valkey-cli ping | grep -q PONG']
             initialDelaySeconds: 15
             periodSeconds: 10
           resources:

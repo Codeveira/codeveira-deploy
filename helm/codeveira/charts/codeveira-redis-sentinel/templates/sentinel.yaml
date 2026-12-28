@@ -67,10 +67,20 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
+          # With global.redis.password: `sentinel auth-pass`, to log in to
+          # the master and the replica.
+          {{- if ((.Values.global).redis).password }}
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-sentinel-auth
+                  key: password
+          {{- end }}
           command:
             - sh
             - -c
-            - cp /etc/redis/sentinel.conf.template /tmp/sentinel.conf && valkey-server /tmp/sentinel.conf --sentinel
+            - 'cp /etc/redis/sentinel.conf.template /tmp/sentinel.conf && if [ -n "$REDIS_PASSWORD" ]; then echo "sentinel auth-pass mymaster $REDIS_PASSWORD" >> /tmp/sentinel.conf; fi && exec valkey-server /tmp/sentinel.conf --sentinel'
           ports:
             - name: sentinel
               containerPort: {{ .Values.sentinel.port }}

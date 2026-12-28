@@ -45,7 +45,9 @@ spec:
                 secretKeyRef:
                   name: {{ $name }}-auth
                   key: password
-          command: ["sh", "-c", 'exec docker-entrypoint.sh valkey-server --requirepass "$REDIS_PASSWORD"']
+          # --masterauth: with codeveira-redis-sentinel it may become a replica
+          # after a failover, and then logs in to the new master.
+          command: ["sh", "-c", 'exec docker-entrypoint.sh valkey-server --requirepass "$REDIS_PASSWORD" --masterauth "$REDIS_PASSWORD"']
           {{- end }}
           ports:
             - name: redis
