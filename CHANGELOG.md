@@ -337,6 +337,8 @@ Security: the bots' and service accounts' usernames (lint-bot, outside-contribut
 
 Security: outbound URLs (webhooks, chat, repository instances, AI endpoints) refuse Alibaba Cloud's metadata address, 100.100.100.200, as well as the link-local ones.
 
+Security: a webhook whose signed body was already received (and didn't fail) in the last 30 days is answered but not processed again, whatever delivery ID it carries (those headers aren't signed): a kept copy of an old "closed" or "reopened" event can't change a review now. Migration: webhook_deliveries.body_sha256.
+
 Security: live updates on a review page (new comments, CI results, progress) went to anyone holding the page's signed stream name. That name never expires and is the same for everyone, so a user taken off the repository, or someone with a name copied from another person's page, kept getting the review's comments as they were written. A subscription is now confirmed only for a user who may read that review at that moment. A session that has given its password but not yet its second factor can't open the live connection. Live connections a user already has open now end when they are taken off a repository or their account is disabled. They reconnect, and every stream is checked again.
 
 Security: `GET /webhooks/ci/review` (VeiraForge's `requires_review:`) answered "approved" when any review anywhere held the commit, so pushing the same commit to another repository and getting it approved there let it deploy. It now takes `repository` (the path on the platform, or a clone address), and then only that repository's reviews count. VeiraForge sends it from its next version; until then the old answer is given.
