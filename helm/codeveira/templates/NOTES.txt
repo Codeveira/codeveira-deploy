@@ -1,0 +1,16 @@
+Codeveira installed as release {{ .Release.Name }}.
+{{- $g := .Values.global | default dict }}
+{{- if not (($g.redis).password) }}
+
+WARNING: global.redis.password is empty, so Redis (Valkey) asks for no
+password: any pod the NetworkPolicy lets through can queue Sidekiq jobs.
+Set one (openssl rand -hex 32) and upgrade the release.
+{{- end }}
+{{- $app := index .Values "codeveira-app" | default dict }}
+{{- $appInt := $app.integrations | default dict }}
+{{- if and $appInt.inboundEmailDomain (not (($g.integrations).mailAuthservId | default $appInt.mailAuthservId)) }}
+
+NOTE: inbound email is on but no mailAuthservId is set: no sender of an
+emailed patch is vouched for, so every one is by "Email contributor". Set
+global.integrations.mailAuthservId to your mail server's authserv-id.
+{{- end }}
