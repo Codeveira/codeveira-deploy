@@ -313,7 +313,7 @@ Security: on a new install the bundled Postgres gives Codeveira a role (`coderev
 
 Security: a review opened from an emailed patch is by the Codeveira user with the sender's address only when your mail server vouches for it (`Authentication-Results` with `dmarc=pass`, or `dkim=pass` for the sender's domain); otherwise it's by "Email contributor", a service account that can't sign in. Until now the `From:` line alone picked the user, and an unknown sender's review was the admin's. Set `MAIL_AUTHSERV_ID` to the name your mail server writes in that header (the part before the first `;`): without it no sender is vouched for, since the topmost header may be one the sender wrote. The patch's author line stays on its commit.
 
-Security: semantic analysis for Ruby, C# and PHP runs some of the repository's own code (the Gemfile, MSBuild targets, Composer autoload files), so it now skips changes from outside your team: pull requests from a fork or by a login no Codeveira user has, and emailed patches whose sender the mail server didn't vouch for. Other languages still run on them.
+Security: semantic analysis for Ruby, C# and PHP runs some of the repository's own code (the Gemfile, MSBuild targets, Composer autoload files), so it now skips changes from outside your team: pull requests from a fork, and emailed patches whose sender the mail server didn't vouch for. Other languages still run on them.
 
 Security: `./drop-db-superuser.sh` switches an install from before the non-superuser app role over: `codereview` keeps its database but is no longer the cluster superuser (renamed to `postgres`). Back up and stop everything but `db` first.
 
