@@ -99,6 +99,10 @@ updateCheck: ""
 # ranges), not from the client's header.
 trustedProxies: ""
 
+# Security keys / passkeys are tied to this address; set only when people
+# reach Codeveira at an address other than global.appHost.
+webauthnOrigin: ""
+
 admin:
   email: admin@example.com
   password: ""
