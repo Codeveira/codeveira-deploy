@@ -345,7 +345,7 @@ Fixed: webhook deliveries (each with its whole request body) and rate-limit atte
 
 Security: the per-address limits (sign-in, password reset, MCP, webhooks) count an IPv6 address by its /64: one subscriber usually has a whole /64 and could take a fresh address, and a fresh allowance, for every try.
 
-Deploy: WEBAUTHN_ORIGIN, MAX_BACKUP_UPLOAD_SIZE and TESTSERVICE, described in .env.example, now reach the app container in Compose and Swarm (WEBAUTHN_ORIGIN also as codeveira-app.webauthnOrigin in Helm); before, setting them did nothing. GITLAB_TOKEN, which no deploy ever passed, is gone from .env.example. An empty MAX_BACKUP_UPLOAD_SIZE now means the 2 GB default, not a 0-byte limit.
+Deploy: WEBAUTHN_ORIGIN and MAX_BACKUP_UPLOAD_SIZE, described in .env.example, now reach the app container in Compose and Swarm (WEBAUTHN_ORIGIN also as codeveira-app.webauthnOrigin in Helm); before, setting them did nothing. GITLAB_TOKEN and TESTSERVICE, which no deploy ever passed, are gone from .env.example (TESTSERVICE seeds demo accounts with a published password: never for a real install). An empty MAX_BACKUP_UPLOAD_SIZE now means the 2 GB default, not a 0-byte limit.
 
 Fixed: with LDAP_DOMAIN left empty (Compose passes it so), an LDAP or VeiraHub person with no mail attribute got the address "login@", which failed validation, so their login or hub sync did not go through; such people now get login@example.com as before. An empty GITLAB_URL no longer breaks GitLab sign-in, and an empty INBOUND_EMAIL_DOMAIN no longer puts a "reply+token@" Reply-To on notifications or shows "patch+token@" as a repository's patch address.
 
