@@ -687,6 +687,8 @@ services:
       - "80:80"
       - "443:443"
       - "${LSP_PORT:-7777}:7777"
+      # The LSP over TLS (the HTTPS certificate); IDE plugins 1.3+ use it.
+      - "${LSP_TLS_PORT:-7778}:7778"
     volumes:
       - nginx_certs:/etc/letsencrypt
       - nginx_conf:/etc/nginx/conf.d

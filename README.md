@@ -402,7 +402,7 @@ Full documentation at **[codeveira.com/docs](https://codeveira.com/docs/)**.
 
 ## Domain & HTTPS
 
-Codeveira ships with a **built-in `nginx` reverse-proxy container** — no separate reverse proxy to install or configure on the host. It's included in `docker-compose.yml` above and boots with a zero-config self-signed certificate on ports 80/443, proxying both the web app and the LSP TCP port (7777) automatically.
+Codeveira ships with a **built-in `nginx` reverse-proxy container** — no separate reverse proxy to install or configure on the host. It's included in `docker-compose.yml` above and boots with a zero-config self-signed certificate on ports 80/443, proxying both the web app and the LSP: over TLS on port 7778 (the same certificate as HTTPS; IDE plugins 1.3+ use it by default) and in plain on 7777 (deprecated, for older plugins; it goes in a later release). Open 7778 in the host firewall.
 
 To go live on a real domain, sign in as an admin and go to **Settings → Domain & HTTPS**:
 
