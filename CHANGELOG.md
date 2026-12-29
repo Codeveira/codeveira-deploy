@@ -6,6 +6,7 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- Settings → Needs attention lists VeiraHub reached over plain http to another machine (Codeveira's hub token would cross the network unencrypted).
 - AI reviewers: Gemini bots failed on every review, as Google shut down Gemini 2.0 Flash (the default) on 2026-06-01 and 1.5 before it; `o1-mini` is shut down too, and `gpt-4o`/`gpt-4o-mini` go on 2027-01-14. The model lists now offer Gemini 3.8 Flash / 3.6 Flash / 3.5 Flash-Lite and GPT-6 Luna / GPT-5.6 Terra, a bot saved with a shut-down model uses the provider's named replacement (from the shutdown date) and its edit page says so, DeepSeek's `deepseek-chat`/`deepseek-reasoner` (discontinued 2026-07-24) move to `deepseek-flash` and Qwen's `qwen-turbo` (retired 2026-10-10) to `qwen3.7-flash`, and OpenAI's API is sent `max_completion_tokens`, which its newer models need in place of `max_tokens`. Answers are read from every text block (Anthropic) or part (Gemini), skipping thinking: newer models put their reasoning first, which read as an empty review.
 - Bitbucket Server / Data Center: the same, for its compare diff ("changes in `from` not in `to`": `from` is now the newer commit).
 - Bitbucket Cloud: the diff between two commits (a pull request's new pushes, a review's combined diff) was shown inverted, added lines as removed: Bitbucket reads a range the other way round from git. The newer commit now goes first.
