@@ -71,6 +71,12 @@ else
 	http://*) warn "APP_HOST is http://: links in mails and webhooks go out unencrypted" ;;
 	*) fail "APP_HOST isn't an http(s) URL" ;;
 	esac
+	case "$(env_get WEBAUTHN_ORIGIN)" in
+	"") ;;
+	https://*/?*) fail "WEBAUTHN_ORIGIN has a path: give just the origin (https://host[:port])" ;;
+	https://*) ok "WEBAUTHN_ORIGIN is set" ;;
+	*) fail "WEBAUTHN_ORIGIN isn't an https:// origin: browsers allow security keys and passkeys only over https" ;;
+	esac
 	case "$(env_get SMTP_HOST)" in
 	"") warn "SMTP_HOST is empty: Codeveira sends no mail (invitations, notifications, password resets)" ;;
 	smtp.example.com) warn "SMTP_HOST is still the example's: mail won't go out" ;;
