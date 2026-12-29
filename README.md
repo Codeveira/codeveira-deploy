@@ -25,7 +25,7 @@ git clone https://github.com/Codeveira/codeveira-deploy
 cd codeveira-deploy
 
 # 2. Configure
-cp .env.example .env
+cp .env.example .env && chmod 600 .env   # it holds passwords and keys
 # Edit .env — required: DB_PASSWORD, SECRET_KEY_BASE, APP_HOST,
 # ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY, ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY,
 # ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT (generate with:
