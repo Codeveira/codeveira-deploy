@@ -82,6 +82,8 @@ else
 	smtp.example.com) warn "SMTP_HOST is still the example's: mail won't go out" ;;
 	*) ok "SMTP_HOST is set" ;;
 	esac
+	if [ "$(env_get SMTP_VERIFY_TLS | tr '[:upper:]' '[:lower:]')" = false ]; then warn "SMTP_VERIFY_TLS=false: any certificate is taken from the mail server, so anyone in between can read password-reset mails"; fi
+	if [ "$(env_get LDAP_TLS_VERIFY | tr '[:upper:]' '[:lower:]')" = false ]; then warn "LDAP_TLS_VERIFY=false: any certificate is taken from the directory, so anyone in between can read every password signing in (give LDAP_CA_CERT_PATH instead)"; fi
 	if [ -z "$(env_get REDIS_PASSWORD)" ]; then warn "REDIS_PASSWORD is empty: anything on the Docker network can queue Sidekiq jobs (openssl rand -hex 32)"; else ok "REDIS_PASSWORD is set"; fi
 	inbound="$(env_get INBOUND_EMAIL_DOMAIN)"
 	if [ -n "$inbound" ] && [ "$inbound" != mail.example.com ] && [ -z "$(env_get MAIL_AUTHSERV_ID)" ]; then
