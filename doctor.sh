@@ -57,6 +57,12 @@ else
 	else
 		ok "the ACTIVE_RECORD_ENCRYPTION_* keys are set (keep a copy with the backups: without them encrypted columns can't be read)"
 	fi
+	prev="$(env_get ACTIVE_RECORD_ENCRYPTION_PREVIOUS_PRIMARY_KEY)"
+	if [ -n "$prev" ] && [ "$prev" = "$p" ]; then
+		fail "ACTIVE_RECORD_ENCRYPTION_PREVIOUS_PRIMARY_KEY is the current primary key: the new key goes in ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY, the old one here"
+	elif [ -n "$prev" ]; then
+		warn "ACTIVE_RECORD_ENCRYPTION_PREVIOUS_PRIMARY_KEY is set: a key change is under way; run make reencrypt, and once a backup made after it exists, empty it"
+	fi
 	host="$(env_get APP_HOST)"
 	case "$host" in
 	"" | https://codereview.example.com) fail "APP_HOST isn't set to your address (e.g. https://codereview.yourcompany.com)" ;;
