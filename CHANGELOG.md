@@ -88,6 +88,7 @@ All notable changes to Codeveira are documented here.
 
 ### IDE plugins 1.2.0
 
+- The JetBrains plugin built from this source named itself 1.1.0 (the build's plugin.xml version hadn't been bumped); it now says 1.2.0, and a test keeps both plugins' versions together.
 - **VS Code extension 1.2.0 and JetBrains plugin 1.2.0 in `ide-plugins/`**: Check Connection (the URL, API token and repository ID: whose token it is, whether it's read-only, the repository it reaches) and **Replace token** when the token expires within a week; VS Code also gets the command *Codeveira: Replace API Token*. They need this release of the server (`GET /api/v1/me`, `POST /api/v1/me/token/rotate`).
 
 ### Security
