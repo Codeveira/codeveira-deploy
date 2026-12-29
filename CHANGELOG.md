@@ -6,6 +6,7 @@ All notable changes to Codeveira are documented here.
 
 ### Security
 
+- Helm: the app and Sidekiq containers drop every Linux capability but the three their entrypoint needs to hand the mounted volumes to `appuser` and switch to it (CHOWN, SETUID, SETGID); the indexer and LSP containers, which run as `node`, drop them all. Checked on kind: the entrypoint still takes the volume over and drops to `appuser`, and fails without those three.
 - Settings → Needs attention lists a database on another machine reached without TLS (not the compose `db` service or localhost).
 - **Changed behaviour — email:** `SMTP_TLS=starttls` (the default) now requires the mail server to upgrade the connection; before, mail and the SMTP password went in clear when the offer was missing or removed by someone in between. A server without STARTTLS: use `SMTP_TLS=ssl` (port 465) if it has it, or the new `SMTP_TLS=starttls-auto` for the old behaviour (listed under Needs attention and by `make doctor`). Settings → Send test email says which when the server offers no STARTTLS.
 - Settings → Needs attention lists VeiraHub, and the Veira Seal leak check, reached over plain http to another machine (the hub token / the leak-check key would cross the network unencrypted).

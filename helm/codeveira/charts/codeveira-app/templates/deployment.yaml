@@ -32,6 +32,11 @@ spec:
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           securityContext:
             allowPrivilegeEscalation: false
+            # The entrypoint starts as root only to hand the mounted volumes to
+            # appuser (chown) and switch to it (gosu): nothing else.
+            capabilities:
+              drop: ["ALL"]
+              add: ["CHOWN", "SETUID", "SETGID"]
           envFrom:
             - secretRef:
                 name: {{ include "codeveira-common.fullname" . }}

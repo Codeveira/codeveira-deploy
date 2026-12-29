@@ -28,6 +28,9 @@ spec:
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           securityContext:
             allowPrivilegeEscalation: false
+            # The image runs as node: it needs none.
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: CODEVEIRA_URL
               value: {{ .Values.appUrl | quote }}
