@@ -50,12 +50,19 @@ Default admin credentials are set via `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`
 ## Updating
 
 ```bash
+make upgrade   # backup.sh first, then a zero-downtime app/sidekiq update
+```
+
+The database is migrated on the way, so the backup is the way back. By hand, the same without the zero-downtime part:
+
+```bash
+./backup.sh
 docker compose pull
 docker compose up -d
 docker compose exec app rails db:migrate
 ```
 
-Or, equivalently: `make update`. `make ps` / `make logs` (`make logs SERVICE=sidekiq`) work the same way as the main repo's own Makefile.
+Or, equivalently: `make update` (which backs up first too). `make ps` / `make logs` (`make logs SERVICE=sidekiq`) work the same way as the main repo's own Makefile.
 
 > **Upgrading from before the encryption-at-rest release?** Add `ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY`, `ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY`, and `ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT` to `.env` first (see `.env.example`) — the app won't boot without them. Existing repository tokens, AI provider keys, and similar secrets stay readable during the upgrade and get encrypted automatically when `rails db:migrate` runs.
 >

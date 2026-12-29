@@ -9,7 +9,8 @@ help: ## Show this help
 doctor: ## Check .env and this host before starting, and say what's wrong (changes nothing)
 	@./doctor.sh
 
-update: ## Pull the latest images and recreate (brief gap while app restarts)
+update: ## backup.sh, then pull the latest images and recreate (brief gap while app restarts)
+	./backup.sh
 	docker compose pull
 	docker compose up -d
 	docker compose exec app rails db:migrate
