@@ -361,6 +361,8 @@ Fixed: a read-only REST API token may make HEAD requests too, not only GET.
 
 Security: new passwords may not be the placeholders our examples ship (`change-me-before-first-run` and the like), as in VeiraForge, Veira Seal and VeiraHub.
 
+Security: Settings → Needs attention says when LDAP is used without TLS (LDAP_HOST set, neither LDAP_SSL nor LDAP_START_TLS).
+
 Security: Settings → Needs attention says when SMTP_VERIFY_TLS=false or LDAP_TLS_VERIFY=false turns a certificate check off, so mails (password resets among them) or LDAP passwords can be read in between.
 
 Security: live updates on a review page (new comments, CI results, progress) went to anyone holding the page's signed stream name. That name never expires and is the same for everyone, so a user taken off the repository, or someone with a name copied from another person's page, kept getting the review's comments as they were written. A subscription is now confirmed only for a user who may read that review at that moment. A session that has given its password but not yet its second factor can't open the live connection. Live connections a user already has open now end when they are taken off a repository or their account is disabled. They reconnect, and every stream is checked again.
