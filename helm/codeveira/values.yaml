@@ -40,6 +40,7 @@ global:
   rails:
     secretKeyBase: ""                    # required -- `rails secret`
     encryptionPrimaryKey: ""              # required -- `rails db:encryption:init`
+    encryptionPreviousPrimaryKey: ""      # only while moving to a new primary key: the old one (then bin/rails codeveira:reencrypt)
     encryptionDeterministicKey: ""        # required
     encryptionKeyDerivationSalt: ""       # required
 

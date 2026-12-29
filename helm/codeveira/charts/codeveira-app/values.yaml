@@ -80,6 +80,7 @@ redisSentinel:
 rails:
   secretKeyBase: ""
   encryptionPrimaryKey: ""
+  encryptionPreviousPrimaryKey: ""
   encryptionDeterministicKey: ""
   encryptionKeyDerivationSalt: ""
 

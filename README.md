@@ -148,6 +148,8 @@ To purchase a license: **hello@codeveira.com**
 
 If the only administrator is locked out (a forgotten password with no email set up for "Forgot your password?", or a lost phone), `make reset-access EMAIL=admin@example.com` asks for a new password, sets it, unlocks the account and signs it out everywhere; add `RESET_2FA=1` to turn off its two-factor authentication too. It runs in the app container, so only whoever runs the server can do it, and it's in the audit log.
 
+To move to a new encryption key (it leaked, or on a schedule): put the current `ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY` in `ACTIVE_RECORD_ENCRYPTION_PREVIOUS_PRIMARY_KEY` and a new one (`openssl rand -hex 32`) in its place, recreate app and sidekiq (`docker compose up -d app sidekiq`), then run `make reencrypt`: it re-encrypts every stored secret under the new key in one transaction, and changes nothing if a value can't be read. Once a backup made after that exists, empty `ACTIVE_RECORD_ENCRYPTION_PREVIOUS_PRIMARY_KEY` and recreate them again. On Helm, the same with `global.rails.encryptionPreviousPrimaryKey`.
+
 ## Repository Browser
 
 A **unified navigation tab bar** sits at the top of every repository sub-page — README, Browse, Branches, Analytics, Members, Metrics, Edit, and All Reviews. The repository name in the header is a clickable link back to the repository home page. The active section is underlined in blue. Jump between sections with one click.
