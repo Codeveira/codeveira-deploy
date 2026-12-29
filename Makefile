@@ -15,7 +15,8 @@ update: ## backup.sh, then pull the latest images and recreate (brief gap while 
 	docker compose up -d
 	docker compose exec app rails db:migrate
 
-rollout: ## Zero-downtime app update via rollout.sh (see README: not compatible with byo-proxy)
+rollout: ## backup.sh (SKIP_BACKUP=1 skips it), then a zero-downtime app update via rollout.sh (see README: not compatible with byo-proxy)
+	@[ -n "$(SKIP_BACKUP)" ] || ./backup.sh
 	./rollout.sh
 
 backup: ## Snapshot Postgres (pg_dump) + Redis (BGSAVE+tar) into ./backup

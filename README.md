@@ -76,7 +76,7 @@ The plain rollout above briefly stops `app` while it recreates. To upgrade witho
 ./rollout.sh
 ```
 
-Or `make rollout`.
+Or `make rollout`, which runs `./backup.sh` first (`SKIP_BACKUP=1` skips it). `make upgrade` does both and recreates the rest too.
 
 It starts a second `app` replica on the newly pulled image next to the running one, waits for it to pass its `/up` healthcheck, then removes the old replica — the bundled nginx discovers both replicas through Docker's DNS and routes around whichever one just disappeared, so there is no window with zero `app` containers up. `sidekiq` is restarted (with its normal brief pause; it isn't in the request path) only after `app` is confirmed healthy on the new image. If the new replica never turns healthy within `HEALTH_TIMEOUT_SECONDS` (default 120), it's removed and the old replica keeps serving — nothing is left half-upgraded.
 
