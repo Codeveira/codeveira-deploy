@@ -82,6 +82,10 @@ else
 	smtp.example.com) warn "SMTP_HOST is still the example's: mail won't go out" ;;
 	*) ok "SMTP_HOST is set" ;;
 	esac
+	case "$(env_get SMTP_HOST)" in
+	""|localhost|127.*) ;;
+	*) if [ "$(env_get SMTP_TLS | tr '[:upper:]' '[:lower:]')" = none ]; then warn "SMTP_TLS=none: mail (password resets among it) and the SMTP password go to $(env_get SMTP_HOST) unencrypted"; fi ;;
+	esac
 	if [ "$(env_get SMTP_VERIFY_TLS | tr '[:upper:]' '[:lower:]')" = false ]; then warn "SMTP_VERIFY_TLS=false: any certificate is taken from the mail server, so anyone in between can read password-reset mails"; fi
 	if [ -n "$(env_get LDAP_HOST)" ] && [ "$(env_get LDAP_SSL)" != true ] && [ "$(env_get LDAP_START_TLS)" != true ]; then warn "LDAP_HOST is set without LDAP_SSL=true or LDAP_START_TLS=true: every password signing in crosses the network readable"; fi
 	if [ "$(env_get LDAP_TLS_VERIFY | tr '[:upper:]' '[:lower:]')" = false ]; then warn "LDAP_TLS_VERIFY=false: any certificate is taken from the directory, so anyone in between can read every password signing in (give LDAP_CA_CERT_PATH instead)"; fi

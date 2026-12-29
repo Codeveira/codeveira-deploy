@@ -361,6 +361,8 @@ Fixed: a read-only REST API token may make HEAD requests too, not only GET.
 
 Security: new passwords may not be the placeholders our examples ship (`change-me-before-first-run` and the like), as in VeiraForge, Veira Seal and VeiraHub.
 
+Security: Settings → Needs attention (and make doctor) says when SMTP_TLS=none sends mail, and any SMTP password, to another host unencrypted.
+
 Security: Settings → Needs attention says when LDAP is used without TLS (LDAP_HOST set, neither LDAP_SSL nor LDAP_START_TLS).
 
 Security: Settings → Needs attention says when SMTP_VERIFY_TLS=false or LDAP_TLS_VERIFY=false turns a certificate check off, so mails (password resets among them) or LDAP passwords can be read in between.
