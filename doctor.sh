@@ -95,7 +95,10 @@ else
 	esac
 	case "$(env_get SMTP_HOST)" in
 	""|localhost|127.*) ;;
-	*) if [ "$(env_get SMTP_TLS | tr '[:upper:]' '[:lower:]')" = none ]; then warn "SMTP_TLS=none: mail (password resets among it) and the SMTP password go to $(env_get SMTP_HOST) unencrypted"; fi ;;
+	*) case "$(env_get SMTP_TLS | tr '[:upper:]_' '[:lower:]-')" in
+		none) warn "SMTP_TLS=none: mail (password resets among it) and the SMTP password go to $(env_get SMTP_HOST) unencrypted" ;;
+		starttls-auto) warn "SMTP_TLS=starttls-auto: mail to $(env_get SMTP_HOST) is encrypted only if offered; anyone in between can remove the offer (use starttls or ssl)" ;;
+		esac ;;
 	esac
 	if [ "$(env_get SMTP_VERIFY_TLS | tr '[:upper:]' '[:lower:]')" = false ]; then warn "SMTP_VERIFY_TLS=false: any certificate is taken from the mail server, so anyone in between can read password-reset mails"; fi
 	if [ -n "$(env_get LDAP_HOST)" ] && [ "$(env_get LDAP_SSL)" != true ] && [ "$(env_get LDAP_START_TLS)" != true ]; then warn "LDAP_HOST is set without LDAP_SSL=true or LDAP_START_TLS=true: every password signing in crosses the network readable"; fi
