@@ -20,6 +20,12 @@ echo "Tools"
 if command -v docker >/dev/null 2>&1; then ok "docker: $(docker --version | head -n 1)"; else fail "docker isn't installed"; fi
 if docker compose version >/dev/null 2>&1; then ok "docker compose: $(docker compose version --short 2>/dev/null)"; else fail "docker compose (v2) isn't available"; fi
 if docker info >/dev/null 2>&1; then ok "the Docker daemon answers"; else fail "the Docker daemon doesn't answer (is it running, and may this user use it?)"; fi
+# json-file, Docker's default, keeps every log line unless told a size:
+# the containers' logs then fill the disk in the end.
+if [ "$(docker info --format '{{.LoggingDriver}}' 2>/dev/null)" = json-file ] &&
+	! grep -qs '"max-size"' /etc/docker/daemon.json "${XDG_CONFIG_HOME:-$HOME/.config}/docker/daemon.json"; then
+	warn "Docker keeps container logs without a size limit (json-file, no max-size): put {\"log-opts\": {\"max-size\": \"10m\", \"max-file\": \"5\"}} in /etc/docker/daemon.json and restart Docker"
+fi
 
 echo ".env"
 if [ ! -f .env ]; then
